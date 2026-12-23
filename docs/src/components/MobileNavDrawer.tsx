@@ -4,14 +4,11 @@ import { Autocomplete } from '@base-ui/react/autocomplete';
 import { Drawer } from '@base-ui/react/drawer';
 import { ScrollArea } from '@base-ui/react/scroll-area';
 import { useIsoLayoutEffect } from '@base-ui/utils/useIsoLayoutEffect';
-import type { SearchResult, Sitemap } from '@mui/internal-docs-infra/useSearch/types';
+import type { SearchResult } from '@mui/internal-docs-kit';
 import { MagnifyingGlassIcon } from 'docs/src/icons/MagnifyingGlassIcon';
 import { MobileNavContent } from './MobileNavContent';
 import { handleModifiedEnterNavigation, searchResultToString } from './Search/searchUtils';
-import { loadSearchSitemap } from './Search/searchSitemap';
-import type { SearchSitemapLoader } from './Search/searchSitemap';
 import { SearchResultsList } from './Search/SearchResultsList';
-import { useDeferredSearchSitemap } from './Search/useDeferredSearchSitemap';
 import { useDeferredEmptySearchResults } from './Search/useDeferredEmptySearchResults';
 import { useDocsSearch } from './Search/useDocsSearch';
 import { useSearchTracking } from './Search/useSearchTracking';
@@ -31,7 +28,6 @@ interface MobileNavDrawerProps extends Omit<Drawer.Root.Props, 'children' | 'han
   handle: Drawer.Handle<unknown>;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  sitemap?: SearchSitemapLoader;
   triggerId: string | null;
 }
 
@@ -41,7 +37,6 @@ export function MobileNavDrawer({
   onOpenChangeComplete,
   open,
   onOpenChange,
-  sitemap,
   triggerId,
   ...props
 }: MobileNavDrawerProps) {
@@ -69,7 +64,6 @@ export function MobileNavDrawer({
         onOpenChangeCompleteRef={onOpenChangeCompleteRef}
         open={open}
         searchTracking={searchTracking}
-        sitemap={sitemap}
       />
     </Drawer.Root>
   );
@@ -82,7 +76,6 @@ interface MobileNavDrawerContentProps {
   onOpenChangeCompleteRef: React.RefObject<((open: boolean) => void) | null>;
   open: boolean;
   searchTracking: ReturnType<typeof useSearchTracking>;
-  sitemap: SearchSitemapLoader | undefined;
 }
 
 function MobileNavDrawerContent({
@@ -92,29 +85,15 @@ function MobileNavDrawerContent({
   onOpenChangeCompleteRef,
   open,
   searchTracking,
-  sitemap,
 }: MobileNavDrawerContentProps) {
   const [searchValue, setSearchValue] = React.useState('');
-  const [searchIndexActive, setSearchIndexActive] = React.useState(false);
-  const [navSitemap, setNavSitemap] = React.useState<Sitemap | null>(null);
   const popupRef = React.useRef<HTMLDivElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
 
   // These hooks live outside MobileNavPopupImpl so the search index survives
-  // the popup unmounting when the drawer closes. Activate the deferred loader
-  // after opening completes so indexing doesn't land on the first keystroke or
-  // during the drawer transition.
-  const sitemapImport = sitemap ?? loadSearchSitemap;
-  const searchSitemap = useDeferredSearchSitemap(searchIndexActive, sitemapImport);
-  const {
-    results,
-    defaultResults,
-    buildResultUrl,
-    hasQuery,
-    isReady,
-    isSearchPending,
-    performSearch,
-  } = useDocsSearch(searchSitemap, searchValue);
+  // the popup unmounting when the drawer closes.
+  const { results, defaultResults, buildResultUrl, hasQuery, isReady, isSearchPending } =
+    useDocsSearch(searchValue, open ? 'open' : 'closed');
 
   const searchResults = useDeferredEmptySearchResults({
     active: hasQuery && isReady && !isSearchPending,
@@ -123,42 +102,17 @@ function MobileNavDrawerContent({
     results,
   });
 
-  React.useEffect(() => {
-    let ignore = false;
-
-    void sitemapImport().then(
-      ({ sitemap: nextSitemap }) => {
-        if (!ignore) {
-          setNavSitemap(nextSitemap ?? null);
-        }
-      },
-      () => {
-        if (!ignore) {
-          setNavSitemap(null);
-        }
-      },
-    );
-
-    return () => {
-      ignore = true;
-    };
-  }, [sitemapImport]);
-
   const handleOpenChangeComplete = React.useCallback(
     (nextOpen: boolean) => {
-      setSearchIndexActive(nextOpen);
-
       if (!nextOpen) {
+        // Reset once the drawer is hidden. Otherwise the closing animation would
+        // swap back to the nav tree.
         setSearchValue('');
-        // The search state survives closing, so reset the results once the
-        // drawer is hidden. Otherwise the closing animation would swap back to
-        // the nav tree and reopening could show the previous query's results.
-        void performSearch('');
       }
 
       onOpenChangeComplete?.(nextOpen);
     },
-    [onOpenChangeComplete, performSearch],
+    [onOpenChangeComplete],
   );
 
   React.useEffect(() => {
@@ -200,9 +154,7 @@ function MobileNavDrawerContent({
               inputRef={inputRef}
               isReady={isReady}
               isSearchPending={isSearchPending}
-              navSitemap={navSitemap}
               onClose={handleClose}
-              performSearch={performSearch}
               searchResults={searchResults}
               searchValue={searchValue}
               onResultSelect={searchTracking.setSelectedResult}
@@ -222,9 +174,7 @@ interface MobileNavPopupImplProps {
   inputRef: React.RefObject<HTMLInputElement | null>;
   isReady: boolean;
   isSearchPending: boolean;
-  navSitemap: Sitemap | null;
   onClose: () => void;
-  performSearch: (value: string) => Promise<void>;
   searchResults: ReturnType<typeof useDocsSearch>['results'];
   searchValue: string;
   onResultSelect: (result: SearchResult | null) => void;
@@ -238,9 +188,7 @@ function MobileNavPopupImpl({
   inputRef,
   isReady,
   isSearchPending,
-  navSitemap,
   onClose,
-  performSearch,
   searchResults,
   searchValue,
   onResultSelect,
@@ -264,12 +212,11 @@ function MobileNavPopupImpl({
   }, [hasQuery]);
 
   const handleValueChange = React.useCallback(
-    async (value: string) => {
+    (value: string) => {
       onSearchValueChange(value);
       setSearchValue(value);
-      await performSearch(value);
     },
-    [onSearchValueChange, performSearch, setSearchValue],
+    [onSearchValueChange, setSearchValue],
   );
 
   const handleItemHighlighted = React.useCallback((item: SearchResult | undefined) => {
@@ -291,7 +238,7 @@ function MobileNavPopupImpl({
       }
 
       if (hasQuery) {
-        void handleValueChange('');
+        handleValueChange('');
       } else {
         onClose();
       }
@@ -312,7 +259,7 @@ function MobileNavPopupImpl({
       if (event.key === 'Escape' && hasQuery) {
         event.preventDefault();
         event.stopPropagation();
-        void handleValueChange('');
+        handleValueChange('');
         return;
       }
 
@@ -347,7 +294,7 @@ function MobileNavPopupImpl({
   } else {
     mobileNavContent = (
       <nav aria-label="Docs navigation" className="MobileNavPanel">
-        <MobileNavContent sitemap={navSitemap} />
+        <MobileNavContent />
       </nav>
     );
   }

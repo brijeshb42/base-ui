@@ -4,9 +4,7 @@ import clsx from 'clsx';
 import { usePathname } from 'next/navigation';
 import { Dialog } from '@base-ui/react/dialog';
 import { Drawer } from '@base-ui/react/drawer';
-import { useTimeout } from '@base-ui/utils/useTimeout';
 import { MagnifyingGlassIcon } from 'docs/src/icons/MagnifyingGlassIcon';
-import { loadSearchSitemap } from './Search/searchSitemap';
 import { MobileNavContext } from './MobileNavContext';
 import './MobileNav.css';
 import './SearchTrigger.css';
@@ -18,10 +16,6 @@ const SearchDialog = React.lazy(async () => ({
 const MobileNavDrawer = React.lazy(async () => ({
   default: (await import('./MobileNavDrawer')).MobileNavDrawer,
 }));
-
-function preloadSearchSitemap() {
-  void loadSearchSitemap().catch(() => undefined);
-}
 
 type OpenTarget = 'desktop' | 'mobile' | 'mobile-search';
 type DialogTriggerClickEvent = Parameters<NonNullable<Dialog.Trigger.Props['onClick']>>[0];
@@ -45,7 +39,6 @@ export function SearchControls({
   const scrollTopAfterMobileCloseRef = React.useRef(false);
   const scrollTopAfterMobileNavigationRef = React.useRef<string | null>(null);
   const [openTarget, setOpenTarget] = React.useState<OpenTarget | null>(null);
-  const preloadTimeout = useTimeout();
   const pathname = usePathname();
 
   const closeMobileNav = React.useCallback(() => {
@@ -76,13 +69,11 @@ export function SearchControls({
 
   const handleDesktopTriggerClick = React.useCallback((event: DialogTriggerClickEvent) => {
     event?.preventBaseUIHandler();
-    preloadSearchSitemap();
     setOpenTarget('desktop');
   }, []);
 
   const handleMobileTriggerClick = React.useCallback((event: DrawerTriggerClickEvent) => {
     event?.preventBaseUIHandler();
-    preloadSearchSitemap();
     scrollTopAfterMobileCloseRef.current = false;
     setOpenTarget('mobile');
   }, []);
@@ -128,12 +119,6 @@ export function SearchControls({
   }, []);
 
   React.useEffect(() => {
-    // Warm the search chunk shortly after mount without competing with initial hydration.
-    preloadTimeout.start(250, preloadSearchSitemap);
-    return preloadTimeout.clear;
-  }, [preloadTimeout]);
-
-  React.useEffect(() => {
     if (scrollTopAfterMobileNavigationRef.current !== pathname) {
       return;
     }
@@ -158,7 +143,6 @@ export function SearchControls({
         event.preventDefault();
         event.stopPropagation();
 
-        preloadSearchSitemap();
         setOpenTarget(nextOpenTarget);
       }
     };
@@ -178,7 +162,6 @@ export function SearchControls({
         ref={desktopTriggerRef}
         handle={desktopHandle}
         className={clsx('SearchTrigger', desktopTriggerClassName)}
-        onPointerDown={preloadSearchSitemap}
         onClick={handleDesktopTriggerClick}
       >
         Search
@@ -204,7 +187,6 @@ export function SearchControls({
           ref={mobileTriggerRef}
           handle={mobileHandle}
           className={clsx('SearchTrigger', mobileTriggerClassName)}
-          onPointerDown={preloadSearchSitemap}
           onClick={handleMobileTriggerClick}
         >
           <MagnifyingGlassIcon className="MobileNavTriggerIcon" />

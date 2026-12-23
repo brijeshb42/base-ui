@@ -2,7 +2,7 @@
 import * as React from 'react';
 import { useStableCallback } from '@base-ui/utils/useStableCallback';
 import { useTimeout } from '@base-ui/utils/useTimeout';
-import type { SearchResult } from '@mui/internal-docs-infra/useSearch/types';
+import type { SearchResult } from '@mui/internal-docs-kit';
 import { useGoogleAnalytics } from 'docs/src/blocks/GoogleAnalyticsProvider';
 
 interface UseSearchTrackingOptions {

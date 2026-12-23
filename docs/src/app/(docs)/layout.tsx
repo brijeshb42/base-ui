@@ -11,11 +11,10 @@ import * as QuickNav from 'docs/src/components/QuickNav/QuickNav';
 import { Header } from 'docs/src/components/Header';
 import { PlatformScript } from 'docs/src/components/PlatformScript';
 import { MAIN_CONTENT_ID } from 'docs/src/components/SkipNav';
-import { sitemap } from 'docs/src/app/sitemap';
 import { GitHubIcon } from 'docs/src/icons/GitHubIcon';
 import { NpmIcon } from 'docs/src/icons/NpmIcon';
 import { getDisplayTitle } from 'docs/src/utils/getDisplayTitle';
-import { getSitemapPageInfo, isSitemapPageVisible } from 'docs/src/utils/sitemapPage';
+import { visibleNavigation } from 'docs/src/utils/visibleNavigation';
 
 export default function Layout({ children }: React.PropsWithChildren) {
   return (
@@ -63,30 +62,19 @@ export default function Layout({ children }: React.PropsWithChildren) {
                   <div className="ContentLayoutRoot">
                     <Header />
                     <SideNav.Root>
-                      {sitemap &&
-                        Object.entries(sitemap.data).map(([name, section]) => (
-                          <SideNav.Section key={name}>
-                            <SideNav.Heading>{name}</SideNav.Heading>
-                            <SideNav.List>
-                              {section.pages.filter(isSitemapPageVisible).map((page) => {
-                                const pageInfo = getSitemapPageInfo(section, page);
-
-                                return (
-                                  <SideNav.Item
-                                    key={page.title}
-                                    href={pageInfo.href}
-                                    external={pageInfo.external}
-                                  >
-                                    {getDisplayTitle(page.title)}
-                                    {pageInfo.badges.map((badge) => (
-                                      <SideNav.Badge key={badge}>{badge}</SideNav.Badge>
-                                    ))}
-                                  </SideNav.Item>
-                                );
-                              })}
-                            </SideNav.List>
-                          </SideNav.Section>
-                        ))}
+                      {visibleNavigation.map(({ name, pages }) => (
+                        <SideNav.Section key={name}>
+                          <SideNav.Heading>{name}</SideNav.Heading>
+                          <SideNav.List>
+                            {pages.map(({ title, url, badge, external }) => (
+                              <SideNav.Item key={url} href={url} external={external}>
+                                {getDisplayTitle(title)}
+                                {badge && <SideNav.Badge>{badge}</SideNav.Badge>}
+                              </SideNav.Item>
+                            ))}
+                          </SideNav.List>
+                        </SideNav.Section>
+                      ))}
                       <SideNav.Separator />
                       <SideNav.Section>
                         <SideNav.List>
