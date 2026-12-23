@@ -4,7 +4,7 @@ import * as React from 'react';
 import { Tabs } from '@base-ui/react/tabs';
 
 interface DemoFileSelectorProps {
-  files: Array<{ name: string; slug?: string; component: React.ReactNode }>;
+  files: Array<{ name: string; slug?: string }>;
   selectedFileName: string | undefined;
   selectFileName: (fileName: string) => void;
   onTabChange?: () => void;

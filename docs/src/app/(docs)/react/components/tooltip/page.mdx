@@ -8,9 +8,7 @@
   content="A high-quality, unstyled React tooltip component that appears when an element is hovered or focused, showing a hint for sighted users."
 />
 
-import { DemoTooltipHero } from './demos/hero';
-
-<DemoTooltipHero />
+<Demo src="./demos/hero" />
 
 ## Usage guidelines
 
@@ -89,9 +87,7 @@ const demoTooltip = Tooltip.createHandle();
 <Tooltip.Root handle={demoTooltip}>{/* ... */}</Tooltip.Root>
 ```
 
-import { DemoTooltipDetachedTriggersSimple } from './demos/detached-triggers-simple';
-
-<DemoTooltipDetachedTriggersSimple />
+<Demo src="./demos/detached-triggers-simple" />
 
 ### Multiple triggers
 
@@ -162,9 +158,7 @@ Note that there is no separate `onTriggerIdChange` prop.
 Instead, the `onOpenChange` callback receives an additional argument, `eventDetails`, which contains the trigger element that initiated the state change.
 While `triggerId` is set, it takes precedence, so update it when the user activates a different trigger.
 
-import { DemoTooltipDetachedTriggersControlled } from './demos/detached-triggers-controlled';
-
-<DemoTooltipDetachedTriggersControlled />
+<Demo src="./demos/detached-triggers-controlled" />
 
 ### Animating the Tooltip
 
@@ -213,9 +207,7 @@ Inside the `<Tooltip.Viewport>`, the content is further wrapped in `div`s with d
 
 You can use these attributes to style the enter and exit animations.
 
-import { DemoTooltipDetachedTriggersFull } from './demos/detached-triggers-full';
-
-<DemoTooltipDetachedTriggersFull />
+<Demo src="./demos/detached-triggers-full" />
 
 ## API reference
 

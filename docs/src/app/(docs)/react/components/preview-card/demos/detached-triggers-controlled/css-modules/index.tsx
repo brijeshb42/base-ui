@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { PreviewCard } from '@base-ui/react/preview-card';
-import styles from '../../index.module.css';
+import styles from '../../demos.module.css';
 
 const demoPreviewCard = PreviewCard.createHandle<React.ReactElement>();
 

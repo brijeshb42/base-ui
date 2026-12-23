@@ -6,9 +6,7 @@
   content="A high-quality, unstyled React autocomplete component that renders an input with a list of filtered options."
 />
 
-import { DemoAutocompleteHero } from './demos/hero';
-
-<DemoAutocompleteHero />
+<Demo src="./demos/hero" />
 
 ## Usage guidelines
 
@@ -70,17 +68,13 @@ Each `<Autocomplete.Item>` takes a `value` prop identifying it. Pass the item be
 
 Load items asynchronously while typing and render custom status content.
 
-import { DemoAutocompleteAsync } from './demos/async';
-
-<DemoAutocompleteAsync />
+<Demo src="./demos/async" />
 
 ### Inline autocomplete
 
 Autofill the input with the highlighted item while navigating with arrow keys using the `mode` prop. Accepts `aria-autocomplete` values `list`, `both`, `inline`, or `none`.
 
-import { DemoAutocompleteInline } from './demos/inline';
-
-<DemoAutocompleteInline />
+<Demo src="./demos/inline" />
 
 ### Grouped
 
@@ -109,25 +103,19 @@ const groups: ProduceGroupItem[] = [
 ];
 ```
 
-import { DemoAutocompleteGrouped } from './demos/grouped';
-
-<DemoAutocompleteGrouped />
+<Demo src="./demos/grouped" />
 
 ### Fuzzy matching
 
 Use fuzzy matching to find relevant results even when the query doesn't exactly match the item text.
 
-import { DemoAutocompleteFuzzyMatching } from './demos/fuzzy-matching';
-
-<DemoAutocompleteFuzzyMatching />
+<Demo src="./demos/fuzzy-matching" />
 
 ### Limit results
 
 Limit the number of visible items using the `limit` prop and guide users to refine their query using `<Autocomplete.Status>`.
 
-import { DemoAutocompleteLimit } from './demos/limit';
-
-<DemoAutocompleteLimit />
+<Demo src="./demos/limit" />
 
 ### Auto highlight
 
@@ -135,17 +123,13 @@ The first matching item can be automatically highlighted as the user types by sp
 
 The prop can be combined with the `keepHighlight` and `highlightItemOnHover` props to configure how the highlight behaves during mouse interactions.
 
-import { DemoAutocompleteAutoHighlight } from './demos/auto-highlight';
-
-<DemoAutocompleteAutoHighlight />
+<Demo src="./demos/auto-highlight" />
 
 ### Virtualized
 
 Efficiently handle large datasets using a virtualization library like `@tanstack/react-virtual`.
 
-import { DemoAutocompleteVirtualized } from './demos/virtualized';
-
-<DemoAutocompleteVirtualized />
+<Demo src="./demos/virtualized" />
 
 #### Memoizing items
 

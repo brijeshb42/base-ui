@@ -1,49 +1,34 @@
 'use client';
-import * as React from 'react';
+
+import type { DemoVariant } from '@mui/internal-docs-kit';
 import * as Select from 'docs/src/components/Select';
 
-const translations = {
-  variants: {
-    Default: 'Default',
-    System: 'MUI System',
-    Css: 'Plain CSS',
-    CssModules: 'CSS Modules',
-    Tailwind: 'Tailwind v4',
-  } as Record<string, string>,
-};
-
-export interface DemoVariantSelectorProps extends React.HtmlHTMLAttributes<HTMLDivElement> {
-  onVariantChange?: () => void;
-  variants: string[];
-  selectedVariant: string | null;
-  selectVariant: React.Dispatch<React.SetStateAction<string | null>>;
+interface VariantSelectorProps {
+  variants: DemoVariant[];
+  selectedVariant: string;
+  selectVariant: (name: string) => void;
 }
 
 export function DemoVariantSelector({
   variants,
   selectedVariant,
   selectVariant,
-  onVariantChange,
-}: DemoVariantSelectorProps) {
-  const handleVariantChange = React.useCallback(
-    (value: string | null) => {
-      selectVariant(value);
-      onVariantChange?.();
-    },
-    [selectVariant, onVariantChange],
-  );
-
+}: VariantSelectorProps) {
   return (
     <Select.Root
-      items={translations.variants}
+      items={Object.fromEntries(variants.map(({ name, label }) => [name, label]))}
       value={selectedVariant}
-      onValueChange={handleVariantChange}
+      onValueChange={(value) => {
+        if (value !== null) {
+          selectVariant(value);
+        }
+      }}
     >
       <Select.Trigger aria-label="Styling method" />
       <Select.Popup>
-        {variants.map((variantName) => (
-          <Select.Item key={variantName} value={variantName}>
-            {translations.variants[variantName]}
+        {variants.map(({ name, label }) => (
+          <Select.Item key={name} value={name}>
+            {label}
           </Select.Item>
         ))}
       </Select.Popup>

@@ -7,24 +7,12 @@
     background-color: var(--color-content);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-12);
-
-    & code .frame {
-      padding-left: 0.75rem;
-      padding-right: 0.75rem;
-    }
-
-    & code .frame[data-lined] {
-      padding-left: 0;
-      padding-right: 0;
-    }
-
-    & code .frame[data-lined] .line {
-      padding-left: 0.75rem;
-      padding-right: 0.75rem;
-    }
   }
 
-  /* Inline code placed directly in a block has no `.frame` or `pre` to carry the inset above. */
+  .CodeBlockRoot code {
+    padding-inline: 0.75rem;
+  }
+
   .CodeBlockRoot > code {
     display: block;
     padding: 0.5rem 0.75rem;
@@ -115,28 +103,6 @@
       display: block;
       /* Make sure selection highlight spans full container width in Safari */
       flex-grow: 1;
-    }
-
-    & code .frame {
-      display: block;
-    }
-
-    & code .frame[data-lined] {
-      white-space: normal;
-    }
-
-    & code .frame[data-lined] .line {
-      display: block;
-      white-space: pre;
-    }
-
-    & .line:empty {
-      height: 1lh;
-    }
-
-    /* Hide JSDoc comment frames */
-    &:not(.CodeBlockPre) [data-frame-type='comment'] {
-      display: none !important;
     }
   }
 

@@ -16,7 +16,7 @@ import menuDemoStyles from 'docs/src/app/(docs)/react/components/menu/demos/subm
 import tooltipDemoStyles from 'docs/src/app/(docs)/react/components/tooltip/demos/hero/css-modules/index.module.css';
 import popoverDemoStyles from 'docs/src/app/(docs)/react/components/popover/demos/_index.module.css';
 import dialogDemoStyles from 'docs/src/app/(docs)/react/components/dialog/demos/_index.module.css';
-import previewCardDemoStyles from 'docs/src/app/(docs)/react/components/preview-card/demos/index.module.css';
+import previewCardDemoStyles from 'docs/src/app/(docs)/react/components/preview-card/demos/demos.module.css';
 import type { SettingsMetadata } from '../_components/SettingsPanel';
 import { useExperimentSettings } from '../_components/SettingsPanel';
 import type { BenchmarkVariant } from './utils/benchmark';
