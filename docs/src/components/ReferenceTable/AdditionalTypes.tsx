@@ -1,30 +1,33 @@
+'use client';
+
 import * as React from 'react';
-import type { EnhancedTypesMeta } from '@mui/internal-docs-infra/useTypes';
+import type { AdditionalType } from '@mui/internal-docs-kit';
+import { TypePreviews } from '../TypeRef/TypeRef';
 import { Link } from '../Link';
 import { Code } from '../Code';
 import * as CodeBlock from '../CodeBlock';
 
-export function AdditionalTypes({
-  data,
-  multiple,
-  show,
-}: {
-  data: EnhancedTypesMeta[];
-  multiple?: boolean;
-  show?: string[];
-}) {
-  const rawTypes = data.filter((t) => t.type === 'raw');
+interface AdditionalTypeView extends Pick<AdditionalType, 'id' | 'name' | 'label' | 'reExportOf'> {
+  reExportHref?: string;
+}
+
+export function AdditionalTypes({ data, show }: { data: AdditionalTypeView[]; show?: string[] }) {
+  const previews = React.useContext(TypePreviews);
+
   const hydrated = React.useSyncExternalStore(
     () => () => {},
     () => true,
     () => false,
   );
+
   const [canGoBack, setCanGoBack] = React.useState(false);
   React.useEffect(() => {
     const handleHashChange = () => setCanGoBack(true);
     window.addEventListener('hashchange', handleHashChange);
+
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
+
   const handleBack = React.useCallback((event: React.MouseEvent) => {
     event.preventDefault();
     history.back();
@@ -32,14 +35,12 @@ export function AdditionalTypes({
 
   return (
     <React.Fragment>
-      {rawTypes.map((additionalType) => (
+      {data.map((additionalType) => (
         <div
-          key={additionalType.name}
-          id={additionalType.slug}
+          key={additionalType.label}
+          id={additionalType.id}
           className="AdditionalTypeWrapper"
-          data-shown={
-            additionalType.slug && show?.includes(additionalType.slug) ? 'true' : undefined
-          }
+          data-shown={additionalType.id && show?.includes(additionalType.id) ? 'true' : undefined}
         >
           <h3 className="ReferenceSectionHeading AdditionalTypeHeading">
             {additionalType.name}
@@ -47,27 +48,27 @@ export function AdditionalTypes({
               href="#"
               className="AdditionalTypeBackLink"
               data-hidden={
-                additionalType.slug && show?.includes(additionalType.slug) ? 'true' : undefined
+                additionalType.id && show?.includes(additionalType.id) ? 'true' : undefined
               }
               onClick={hydrated && canGoBack ? handleBack : undefined}
             >
               {hydrated && canGoBack ? 'Back' : 'Hide'}
             </a>
           </h3>
-          {additionalType.data.reExportOf ? (
+          {additionalType.reExportOf ? (
             <p className="AdditionalTypeReExport">
               Re-Export of{' '}
-              <Link href={multiple ? additionalType.data.reExportOf.slug : '#api-reference'}>
-                {additionalType.data.reExportOf.name}
+              <Link href={additionalType.reExportHref ?? '#api-reference'}>
+                {additionalType.reExportOf.split('.').at(-1)}
               </Link>{' '}
-              {additionalType.data.reExportOf.suffix} as{' '}
+              props as{' '}
               <Code>
-                <span className="pl-en">{additionalType.name.replaceAll('.', '')}</span>
+                <span className="dk-function">{additionalType.name.replaceAll('.', '')}</span>
               </Code>
             </p>
           ) : (
             <CodeBlock.Root className="AdditionalTypeCodeBlock">
-              {additionalType.data.formattedCode}
+              {previews[additionalType.name]}
             </CodeBlock.Root>
           )}
         </div>

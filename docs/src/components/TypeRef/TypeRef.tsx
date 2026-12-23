@@ -2,60 +2,29 @@
 
 import * as React from 'react';
 import { Popover } from '@base-ui/react/popover';
-import { useType } from '@mui/internal-docs-infra/useType';
-import type { TypeRefProps } from '@mui/internal-docs-infra/useType';
 import { Popup } from '../Popup';
-import { ReferenceTable } from '../ReferenceTable/ReferenceTable';
 
 import './TypeRef.css';
 
-const EMPTY_SET = new Set<string>();
-const ActiveTypeRefContext = React.createContext<ReadonlySet<string>>(EMPTY_SET);
+const emptyPreviews = {};
+export const TypePreviews = React.createContext<Record<string, React.ReactNode>>(emptyPreviews);
 
-/**
- * Renders a type reference as an interactive element.
- * When clicked, displays a popover showing the type's documentation
- * rendered via `ReferenceTable`.
- *
- * Falls back to a standard anchor link when no type data is available.
- * When rendered inside a popover for the same type (self-reference),
- * renders a plain span instead of a nested popover.
- */
-export function TypeRef({ href, name, className, children }: TypeRefProps) {
-  const activeTypeNames = React.useContext(ActiveTypeRefContext);
-  const typeData = useType(name);
-  const [open, setOpen] = React.useState(false);
-  const aliases = typeData?.meta.aliases;
-  const nextActiveTypeNames = React.useMemo(
-    () => new Set([...activeTypeNames, name, ...(aliases ?? [])]),
-    [activeTypeNames, name, aliases],
-  );
+interface TypeRefProps {
+  name: string;
+  href: string;
+  children: React.ReactNode;
+}
 
-  // Render a plain span for circular type references (direct or through intermediaries)
-  if (activeTypeNames.has(name)) {
-    return <span className={className}>{children}</span>;
-  }
+export function TypeRef({ name, href, children }: TypeRefProps) {
+  const previews = React.useContext(TypePreviews);
 
-  // Fall back to a standard anchor if no type data is available
-  if (!typeData) {
-    return (
-      <a href={href} className={className}>
-        {children}
-      </a>
-    );
-  }
-
-  if (typeData.meta.type !== 'raw') {
-    return (
-      <a href={href} className={className}>
-        {children}
-      </a>
-    );
+  if (!Object.hasOwn(previews, name)) {
+    return <a href={href}>{children}</a>;
   }
 
   return (
-    <Popover.Root open={open} onOpenChange={setOpen}>
-      <Popover.Trigger openOnHover className={`${className ?? ''} TypeRefTrigger`.trim()}>
+    <Popover.Root>
+      <Popover.Trigger openOnHover className="TypeRefTrigger">
         {children}
       </Popover.Trigger>
       <Popover.Portal>
@@ -65,16 +34,10 @@ export function TypeRef({ href, name, className, children }: TypeRefProps) {
               <PopoverArrowSvg />
             </Popover.Arrow>
             <div className="TypeRefInner">
-              <Popover.Title className="bui-sr-only">{typeData.meta.name}</Popover.Title>
-              <ActiveTypeRefContext.Provider value={nextActiveTypeNames}>
-                <div className="TypeRefContent">
-                  {typeData.meta.type === 'raw' ? (
-                    typeData.meta.data.formattedCode
-                  ) : (
-                    <ReferenceTable type={typeData.meta} additionalTypes={[]} hideDescription />
-                  )}
-                </div>
-              </ActiveTypeRefContext.Provider>
+              <Popover.Title className="bui-sr-only">{name}</Popover.Title>
+              <TypePreviews value={emptyPreviews}>
+                <div className="TypeRefContent">{previews[name]}</div>
+              </TypePreviews>
             </div>
           </Popover.Popup>
         </Popover.Positioner>

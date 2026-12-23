@@ -1,13 +1,13 @@
 import * as React from 'react';
 import clsx from 'clsx';
 import { visuallyHidden } from '@base-ui/utils/visuallyHidden';
-import type { EnhancedProperty } from '@mui/internal-docs-infra/useTypes';
-import { stringOrHastToString } from '@mui/internal-docs-infra/pipeline/hastUtils';
 import { Link } from 'docs/src/components/Link';
+import type { PropertyView } from './referenceView';
 import * as Accordion from '../Accordion';
 import * as CodeBlock from '../CodeBlock';
 import * as DescriptionList from '../DescriptionList';
 import { TableCode } from '../TableCode';
+import { RowIcon } from './RowIcon';
 
 /** Workaround for strange Server -> Client Component behavior */
 function TableDefault({ children }: { children: React.ReactNode }) {
@@ -15,7 +15,7 @@ function TableDefault({ children }: { children: React.ReactNode }) {
 }
 
 interface Props extends React.ComponentPropsWithoutRef<any> {
-  data: Record<string, EnhancedProperty>;
+  data: Record<string, PropertyView>;
   name: string;
   nameLabel?: string;
   caption?: string;
@@ -62,16 +62,13 @@ export function ReferenceAccordion({
       {Object.keys(data).map((name) => {
         const prop = data[name];
 
-        // Use shortType if available (set by useTypes), otherwise use the full type
         const displayShortType = prop.shortType ?? prop.type;
         const displayDetailedType = prop.detailedType ?? prop.type;
 
         // anchor hash for each prop
-        const id = `${partName.replace('.', '')}-${name}`;
+        const id = prop.id;
 
-        const shortTypeText = prop.shortType
-          ? stringOrHastToString(prop.shortType as string)
-          : 'type';
+        const shortTypeText = prop.typeText ?? 'type';
         const defaultText = prop.defaultText;
 
         return (
@@ -100,24 +97,14 @@ export function ReferenceAccordion({
               {!hideDefault && (
                 <Accordion.Scrollable className="ReferenceDefaultCell">
                   {prop.required || prop.default === undefined ? (
-                    <TableCode style={{ color: 'var(--color-docs-infra-syntax-nullish)' }}>
-                      —
-                    </TableCode>
+                    <TableCode style={{ color: 'var(--color-gray)' }}>—</TableCode>
                   ) : (
                     <TableDefault>{prop.default}</TableDefault>
                   )}
                 </Accordion.Scrollable>
               )}
               <span className="ReferenceIconWrap">
-                <svg
-                  className="AccordionIcon ReferenceIcon"
-                  width="10"
-                  height="10"
-                  viewBox="0 0 10 10"
-                  fill="none"
-                >
-                  <path d="M1 3.5L5 7.5L9 3.5" stroke="currentColor" />
-                </svg>
+                <RowIcon />
               </span>
             </Accordion.Trigger>
             <Accordion.Panel>

@@ -371,6 +371,11 @@
     }
   }
 
+  .DemoSourceBrowser code :is(.dk-line, .dk-added, .dk-removed) {
+    margin-inline: -0.75rem;
+    padding-inline: 0.75rem;
+  }
+
   .DemoCodeBlockCopyButton {
     position: absolute;
     z-index: 3;

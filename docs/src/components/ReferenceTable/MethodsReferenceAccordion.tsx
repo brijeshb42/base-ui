@@ -1,14 +1,15 @@
 import * as React from 'react';
 import clsx from 'clsx';
 import { visuallyHidden } from '@base-ui/utils/visuallyHidden';
-import type { EnhancedMethod } from '@mui/internal-docs-infra/useTypes';
 import { Link } from 'docs/src/components/Link';
+import type { MethodView } from './referenceView';
 import * as Accordion from '../Accordion';
 import * as DescriptionList from '../DescriptionList';
 import { TableCode } from '../TableCode';
+import { RowIcon } from './RowIcon';
 
 interface Props extends React.ComponentPropsWithoutRef<any> {
-  data: Record<string, EnhancedMethod>;
+  data: Record<string, MethodView>;
   name: string;
   methodLabel?: string;
 }
@@ -42,7 +43,7 @@ export function MethodsReferenceAccordion({
         const method = data[name];
 
         // anchor hash for each method
-        const id = `${partName}-${name}`;
+        const id = method.id;
 
         return (
           <Accordion.Item
@@ -58,12 +59,12 @@ export function MethodsReferenceAccordion({
             >
               <Accordion.Scrollable className="ReferenceNameCell">
                 <code className="Code language-ts TableCode">
-                  <span className="pl-en">{name}</span>
+                  <span className="dk-function">{name}</span>
                   {'('}
                   {method.parameters.map((param, i) => (
                     <React.Fragment key={param.name}>
                       {i !== 0 && ', '}
-                      <span className="pl-v">{param.name}</span>
+                      <span className="dk-parameter">{param.name}</span>
                       {param.optional && '?'}
                     </React.Fragment>
                   ))}
@@ -74,15 +75,7 @@ export function MethodsReferenceAccordion({
                 {method.returnValue}
               </Accordion.Scrollable>
               <span className="ReferenceIconWrap">
-                <svg
-                  className="AccordionIcon ReferenceIcon"
-                  width="10"
-                  height="10"
-                  viewBox="0 0 10 10"
-                  fill="none"
-                >
-                  <path d="M1 3.5L5 7.5L9 3.5" stroke="currentColor" />
-                </svg>
+                <RowIcon />
               </span>
             </Accordion.Trigger>
             <Accordion.Panel>

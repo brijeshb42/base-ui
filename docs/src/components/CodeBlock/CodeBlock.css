@@ -18,6 +18,11 @@
     padding: 0.5rem 0.75rem;
   }
 
+  .CodeBlockRoot code :is(.dk-line, .dk-added, .dk-removed) {
+    margin-inline: -0.75rem;
+    padding-inline: 0.75rem;
+  }
+
   .CodeBlockPanel {
     font-size: var(--font-size-14);
     line-height: 1;
@@ -103,6 +108,7 @@
       display: block;
       /* Make sure selection highlight spans full container width in Safari */
       flex-grow: 1;
+      flex-shrink: 0;
     }
   }
 
