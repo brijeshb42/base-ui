@@ -24,6 +24,8 @@ allowBuilds:
 #
 # Remove each entry once the parent dependency ships the fixed version on its own.
 overrides:
+  # TODO: drop once docs-kit is on npm. `blockExoticSubdeps` rejects its preview build of the extractor by URL.
+  '@mui/internal-typescript-api-extractor': file:.docs-kit-packages/typescript-api-extractor-c86a41dac.tgz
   # Screen recording is not needed for the tests and pulls in ffmpeg-static.
   '@guidepup/setup>@guidepup/record': '-'
   # via lerna -> minimatch, eslint-plugin-* -> minimatch (GHSA-3jxr-9vmj-r5cp)
