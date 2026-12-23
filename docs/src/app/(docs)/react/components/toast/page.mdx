@@ -7,9 +7,7 @@
   content="A high-quality, unstyled React toast component to generate notifications."
 />
 
-import { DemoToastHero } from './demos/hero';
-
-<DemoToastHero />
+<Demo src="./demos/hero" />
 
 ## Anatomy
 
@@ -163,9 +161,7 @@ This can be used to replay attention-grabbing styles by switching animation name
 
 Toasts can be anchored to a specific element using `<Toast.Positioner>` and the `positionerProps` option when adding a toast. This is useful for showing contextual feedback like transient "Copied" toasts that appear near the button that triggered the action.
 
-import { DemoToastAnchored } from './demos/anchored';
-
-<DemoToastAnchored />
+<Demo src="./demos/anchored" />
 
 Anchored toasts should be rendered in a separate `<Toast.Provider>` from stacked toasts. A global toast manager can be created for each to manage them separately throughout your app:
 
@@ -196,17 +192,13 @@ To change the toasts' position, you can modify the `.Viewport` and `.Root` style
 A more general component could accept a `data-position` attribute, which the CSS handles for each variation.
 The following shows a top-center position:
 
-import { DemoToastPosition } from './demos/position';
-
-<DemoToastPosition />
+<Demo src="./demos/position" />
 
 ### Undo action
 
 When adding a toast, the `actionProps` option can be used to define props for an action button inside of it—this enables the ability to undo an action associated with the toast.
 
-import { DemoToastUndo } from './demos/undo';
-
-<DemoToastUndo />
+<Demo src="./demos/undo" />
 
 ### Promise
 
@@ -214,35 +206,27 @@ An asynchronous toast can be created with three possible states: `loading`, `suc
 The `type` string matches these states to change the styling.
 Each of the states also accepts the [method options](#toastmanagerupdateoptions) object for more granular control.
 
-import { DemoToastPromise } from './demos/promise';
-
-<DemoToastPromise />
+<Demo src="./demos/promise" />
 
 ### Custom
 
 A toast with custom data can be created by passing any typed object interface to the `data` option.
 This enables you to pass any data (including functions) you need to the toast and access it in the toast's rendering logic.
 
-import { DemoToastCustom } from './demos/custom';
-
-<DemoToastCustom />
+<Demo src="./demos/custom" />
 
 ### Deduplicated toast
 
 When you upsert the same toast by `id`, the `updateKey` property increments so a custom renderer can replay a visual animation. This demo alternates CSS animation names from `updateKey`, which keeps the same toast mounted while replaying the pulse.
 
-import { DemoToastDeduplicate } from './demos/deduplicate';
-
-<DemoToastDeduplicate />
+<Demo src="./demos/deduplicate" />
 
 ### Varying heights
 
 Toasts with varying heights are stacked by clamping every toast's height to the frontmost toast at index 0 using the `--toast-frontmost-height` CSS variable, while the `data-behind` attribute hides the content of the toasts behind it.
 Avoid sizing `<Toast.Content>` to the root's height (such as `height: 100%`), as resizing it alongside the root cancels the root's height transition.
 
-import { DemoToastVaryingHeights } from './demos/varying-heights';
-
-<DemoToastVaryingHeights />
+<Demo src="./demos/varying-heights" />
 
 ## API reference
 

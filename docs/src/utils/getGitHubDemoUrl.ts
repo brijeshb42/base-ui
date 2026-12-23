@@ -33,35 +33,28 @@ function getGitHubBaseUrl() {
   return `${sourceCodeRepo}/tree/${sourceCodeRef}`;
 }
 
-/**
- * Converts a file:// URL from import.meta.url to a GitHub source URL
- * for the demo directory, optionally targeting a specific variant subdirectory.
- */
 export function getGitHubDemoUrl(
-  fileUrl: string | undefined,
+  source: string | undefined,
   selectedVariant?: string,
 ): string | null {
-  if (!fileUrl) {
+  if (!source) {
     return null;
   }
 
   try {
-    const normalized = decodeURIComponent(fileUrl).replace(/\\/g, '/');
+    const normalized = decodeURIComponent(source).replace(/\\/g, '/');
 
-    const docsIndex = normalized.indexOf('/docs/');
-    if (docsIndex === -1) {
-      return null;
+    let dirPath = normalized;
+
+    if (!normalized.startsWith('docs/')) {
+      const docsIndex = normalized.indexOf('/docs/');
+
+      if (docsIndex === -1) {
+        return null;
+      }
+
+      dirPath = normalized.slice(docsIndex + 1, normalized.lastIndexOf('/'));
     }
-
-    // Extract from "docs/" onward
-    const repoRelativePath = normalized.slice(docsIndex + 1);
-
-    // Strip the trailing filename to get the directory
-    const lastSlash = repoRelativePath.lastIndexOf('/');
-    if (lastSlash === -1) {
-      return null;
-    }
-    let dirPath = repoRelativePath.slice(0, lastSlash);
 
     if (selectedVariant && selectedVariant !== 'Default') {
       dirPath += `/${kebabCase(selectedVariant)}`;

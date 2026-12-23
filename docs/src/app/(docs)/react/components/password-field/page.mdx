@@ -9,9 +9,7 @@
 
 > **Note:** Password Field is currently in preview. Its API may change before it becomes stable.
 
-import { DemoPasswordFieldHero } from './demos/hero';
-
-<DemoPasswordFieldHero />
+<Demo src="./demos/hero" />
 
 ## Usage guidelines
 
@@ -42,18 +40,14 @@ import { PasswordFieldPreview as PasswordField } from '@base-ui/react/password-f
 Without `match`, the indicator stays mounted and reflects the visibility through `data-revealed`.
 Wrap an icon in it and use `data-revealed` to transition parts of the icon, such as the eye's slash.
 
-import { DemoPasswordFieldAnimateIconPath } from './demos/animate-icon-path';
-
-<DemoPasswordFieldAnimateIconPath />
+<Demo src="./demos/animate-icon-path" />
 
 ### Animate between icons
 
 With `match`, each indicator mounts and unmounts as the visibility changes.
 Use `data-starting-style` and `data-ending-style` to animate one icon out while the other animates in.
 
-import { DemoPasswordFieldAnimateBetweenIcons } from './demos/animate-between-icons';
-
-<DemoPasswordFieldAnimateBetweenIcons />
+<Demo src="./demos/animate-between-icons" />
 
 ## API reference
 

@@ -36,12 +36,10 @@ It behaves like `Object.assign` (rightmost wins) with a few special cases, so co
 
 ### Preventing Base UI's default behavior
 
-import { DemoPreventBaseUIHandler } from './demos/prevent-base-ui-handler';
-
 When using the function form of the `render` prop, props are not merged automatically.
 You can use `mergeProps` to combine Base UI's props with your own, and call `preventBaseUIHandler()` to stop Base UI's internal logic from running:
 
-<DemoPreventBaseUIHandler />
+<Demo src="./demos/prevent-base-ui-handler" />
 
 ## Passing a function instead of an object
 

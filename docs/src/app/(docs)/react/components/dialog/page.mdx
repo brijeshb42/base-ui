@@ -6,9 +6,7 @@
   content="A high-quality, unstyled React dialog component that opens on top of the entire page."
 />
 
-import { DemoDialogHero } from './demos/hero';
-
-<DemoDialogHero />
+<Demo src="./demos/hero" />
 
 ## Usage guidelines
 
@@ -101,9 +99,7 @@ You can nest dialogs within one another normally.
 
 Use the `[data-nested-dialog-open]` selector and the `var(--nested-dialogs)` CSS variable to customize the styling of the parent dialog. Backdrops of the child dialogs won't be rendered so that you can present the parent dialog in a clean way behind the one on top of it.
 
-import { DemoDialogNested } from './demos/nested';
-
-<DemoDialogNested />
+<Demo src="./demos/nested" />
 
 ### Custom focus management
 
@@ -111,25 +107,19 @@ You can control where the focus goes when the dialog opens and closes using the 
 
 You can also set these props to `false` to prevent focus from moving when the dialog opens or closes, or to a function that returns the element to focus based on the interaction type.
 
-import { DemoDialogFocusManagement } from './demos/focus-management';
-
-<DemoDialogFocusManagement />
+<Demo src="./demos/focus-management" />
 
 ### Outside scroll dialog
 
 The dialog can be made scrollable by using `<Dialog.Viewport>` as an outer scrollable container for `<Dialog.Popup>` while the popup can extend past the bottom edge.
 
-import { DemoDialogOutsideScroll } from './demos/outside-scroll';
-
-<DemoDialogOutsideScroll />
+<Demo src="./demos/outside-scroll" />
 
 ### Inside scroll dialog
 
 The dialog can be made scrollable by making an inner container scrollable while the popup stays fully on screen. `<Dialog.Viewport>` is used as a positioning container for `<Dialog.Popup>`.
 
-import { DemoDialogInsideScroll } from './demos/inside-scroll';
-
-<DemoDialogInsideScroll />
+<Demo src="./demos/inside-scroll" />
 
 ### Placing elements outside the popup
 
@@ -137,9 +127,7 @@ When adding elements that should appear "outside" the colored popup area, contin
 
 `<Dialog.Popup>` has `pointer-events: none`, while inner content (the colored popup and close button) has `pointer-events: auto` so clicks on the backdrop continue to be registered.
 
-import { DemoDialogUncontained } from './demos/uncontained';
-
-<DemoDialogUncontained />
+<Demo src="./demos/uncontained" />
 
 ### Detached triggers
 
@@ -166,9 +154,7 @@ const demoDialog = Dialog.createHandle();
 </Dialog.Root>
 ```
 
-import { DemoDialogDetachedTriggersSimple } from './demos/detached-triggers-simple';
-
-<DemoDialogDetachedTriggersSimple />
+<Demo src="./demos/detached-triggers-simple" />
 
 ### Multiple triggers
 
@@ -239,17 +225,13 @@ When using multiple triggers, you have to manage which trigger is active with th
 Note that there is no separate `onTriggerIdChange` prop.
 Instead, the `onOpenChange` callback receives an additional argument, `eventDetails`, which contains the trigger element that initiated the state change.
 
-import { DemoDialogDetachedTriggersControlled } from './demos/detached-triggers-controlled';
-
-<DemoDialogDetachedTriggersControlled />
+<Demo src="./demos/detached-triggers-controlled" />
 
 ### Open from a menu
 
 In order to open a dialog using a menu, control the dialog state and open it imperatively using the `onClick` handler on the menu item.
 
-import { DemoDialogOpenFromMenu } from './demos/open-from-menu';
-
-<DemoDialogOpenFromMenu />
+<Demo src="./demos/open-from-menu" />
 
 ## API reference
 

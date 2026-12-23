@@ -5,17 +5,16 @@ import { Collapsible } from '@base-ui/react/collapsible';
 import { ScrollArea } from '@base-ui/react/scroll-area';
 import * as Menu from 'docs/src/components/Menu';
 import { usePathname } from 'next/navigation';
-import type { ContentProps } from '@mui/internal-docs-infra/CodeHighlighter/types';
-import { useDemo } from '@mui/internal-docs-infra/useDemo';
+import { anchorForFile, exportDemo, useDemo } from '@mui/internal-docs-kit';
+import type { DemoProps } from '@mui/internal-docs-kit';
 import { CopyIcon } from 'docs/src/icons/CopyIcon';
 import copy from 'clipboard-copy';
 import clsx from 'clsx';
-import kebabCase from 'es-toolkit/compat/kebabCase';
 import { CheckIcon } from 'docs/src/icons/CheckIcon';
 import { ExternalLinkIcon } from 'docs/src/icons/ExternalLinkIcon';
 import { GitHubIcon } from 'docs/src/icons/GitHubIcon';
 import { MoreVertIcon } from 'docs/src/icons/MoreVertIcon';
-import { exportCodeSandbox, exportOpts } from 'docs/src/utils/demoExportOptions';
+import { getDemoExportOptions } from 'docs/src/utils/demoExportOptions';
 import { getGitHubDemoUrl } from 'docs/src/utils/getGitHubDemoUrl';
 import { platform } from '@base-ui/utils/platform';
 import { useStableCallback } from '@base-ui/utils/useStableCallback';
@@ -25,26 +24,20 @@ import { useGoogleAnalytics } from 'docs/src/blocks/GoogleAnalyticsProvider';
 import { DemoVariantSelector } from './DemoVariantSelector';
 import { DemoFileSelector } from './DemoFileSelector';
 import { DemoCodeBlock } from './DemoCodeBlock';
+import { HighlightedCode } from '../CodeBlock/HighlightedCode';
 import { GhostButton } from '../GhostButton';
 import { DemoPlayground } from './DemoPlayground';
 import './Demo.css';
 
-export type DemoProps = ContentProps<{
-  className?: string;
-}>;
-
 export function Demo({ className, ...demoProps }: DemoProps) {
   const collapsibleTriggerRef = React.useRef<HTMLSpanElement>(null);
-  const [copyTimeout, setCopyTimeout] = React.useState<number>(0);
   const [sourceLinkCopied, setSourceLinkCopied] = React.useState(false);
   const sourceLinkCopyResetTimeout = useTimeout();
   const ga = useGoogleAnalytics();
   const pathname = usePathname();
-  const demoSlug = React.useMemo(
-    () => demoProps.slug || (demoProps.name ? kebabCase(demoProps.name) : undefined),
-    [demoProps.slug, demoProps.name],
-  );
-  const demoId = demoSlug ? `${pathname}#${demoSlug}` : pathname;
+  const demoSlug = demoProps.id;
+  const demoId = `${pathname}#${demoSlug}`;
+  const demo = useDemo(demoProps);
   const hasLoggedInteraction = React.useRef(false);
 
   const onPlaygroundInteraction = React.useCallback(() => {
@@ -59,31 +52,22 @@ export function Demo({ className, ...demoProps }: DemoProps) {
     }
   }, [ga, demoId, demoSlug]);
 
-  const onCopied = React.useCallback(() => {
+  const onCopy = useStableCallback(async () => {
+    await demo.copy();
     ga?.trackEvent({
       category: 'demo',
       action: 'copy',
       label: demoId,
-      params: { copy: demoId, slug: demoSlug || '' },
+      params: { copy: demoId, slug: demoSlug },
     });
-
-    /* eslint-disable no-restricted-syntax */
-    const newTimeout = window.setTimeout(() => {
-      window.clearTimeout(newTimeout);
-      setCopyTimeout(0);
-    }, 2000);
-    window.clearTimeout(copyTimeout);
-    setCopyTimeout(newTimeout);
-    /* eslint-enable no-restricted-syntax */
-  }, [copyTimeout, ga, demoId, demoSlug]);
-
-  const demo = useDemo(demoProps, {
-    copy: { onCopied },
-    export: exportOpts,
-    exportCodeSandbox,
   });
 
-  const githubUrl = getGitHubDemoUrl(demoProps.url, demo.selectedVariant);
+  const githubUrl = getGitHubDemoUrl(demoProps.src, demo.variant.name);
+
+  const anchors = demoProps.variants.flatMap(({ name, files }) => [
+    anchorForFile(demoSlug, name),
+    ...files.map((file) => anchorForFile(demoSlug, name, file.name)),
+  ]);
 
   const onViewSource = useStableCallback(() => {
     ga?.trackEvent({
@@ -148,7 +132,7 @@ export function Demo({ className, ...demoProps }: DemoProps) {
       label: demoId,
       params: { file_select: fileName, slug: demoSlug || '' },
     });
-    demo.selectFileName(fileName);
+    demo.setFile(fileName);
   });
 
   const [fallbackToCodeSandbox, setFallbackToCodeSandbox] = React.useState(false);
@@ -158,13 +142,19 @@ export function Demo({ className, ...demoProps }: DemoProps) {
     }
   }, []);
 
+  const openPlayground = useStableCallback(() => {
+    const provider = fallbackToCodeSandbox ? 'codesandbox' : 'stackblitz';
+
+    return exportDemo(provider, demo.variant, getDemoExportOptions(demoProps, demo.variant));
+  });
+
   const externalPlaygroundLink = fallbackToCodeSandbox ? (
-    <GhostButton aria-label="Open in CodeSandbox" type="button" onClick={demo.openCodeSandbox}>
+    <GhostButton aria-label="Open in CodeSandbox" type="button" onClick={openPlayground}>
       CodeSandbox
       <ExternalLinkIcon />
     </GhostButton>
   ) : (
-    <GhostButton aria-label="Open in StackBlitz" type="button" onClick={demo.openStackBlitz}>
+    <GhostButton aria-label="Open in StackBlitz" type="button" onClick={openPlayground}>
       StackBlitz
       <ExternalLinkIcon />
     </GhostButton>
@@ -172,12 +162,14 @@ export function Demo({ className, ...demoProps }: DemoProps) {
 
   const toolbarActions = (
     <React.Fragment>
-      {demo.variants.length > 1 && (
+      {demoProps.variants.length > 1 && (
         <DemoVariantSelector
-          onVariantChange={demo.expand}
-          variants={demo.variants}
-          selectedVariant={demo.selectedVariant}
-          selectVariant={demo.selectVariant as any}
+          variants={demoProps.variants}
+          selectedVariant={demo.variant.name}
+          selectVariant={(variant) => {
+            demo.setVariant(variant);
+            demo.setExpanded(true);
+          }}
         />
       )}
       {externalPlaygroundLink}
@@ -216,11 +208,11 @@ export function Demo({ className, ...demoProps }: DemoProps) {
 
   return (
     <div className={clsx('DemoRoot', className)}>
-      {demo.allFilesSlugs.map(({ slug }) => (
+      {anchors.map((slug) => (
         <span key={slug} id={slug} className="bui-scroll-mt-4" />
       ))}
       <div onPointerDown={onPlaygroundInteraction} onKeyDownCapture={onPlaygroundInteraction}>
-        <DemoPlayground component={demo.component} variant={demo.selectedVariant} />
+        <DemoPlayground component={demo.variant.live} variant={demo.variant.name} />
       </div>
       <Collapsible.Root
         className="DemoCollapsibleRoot"
@@ -236,10 +228,13 @@ export function Demo({ className, ...demoProps }: DemoProps) {
             <ScrollArea.Root className="DemoToolbarScrollAreaRoot">
               <ScrollArea.Viewport className="DemoToolbarViewport">
                 <DemoFileSelector
-                  files={demo.files}
-                  selectedFileName={demo.selectedFileName}
+                  files={demo.variant.files.map(({ name }) => ({
+                    name,
+                    slug: anchorForFile(demoSlug, demo.variant.name, name),
+                  }))}
+                  selectedFileName={demo.file.name}
                   selectFileName={onSelectFile}
-                  onTabChange={demo.expand}
+                  onTabChange={() => demo.setExpanded(true)}
                 />
                 <div className="DemoToolbarActions DemoToolbarActionsMobile">{toolbarActions}</div>
               </ScrollArea.Viewport>
@@ -249,18 +244,22 @@ export function Demo({ className, ...demoProps }: DemoProps) {
           </div>
 
           <DemoCodeBlock
-            selectedFile={demo.selectedFile}
-            selectedFileLines={demo.selectedFileLines}
+            selectedFile={
+              <pre>
+                <HighlightedCode {...demo.file} />
+              </pre>
+            }
+            selectedFileLines={demo.lineCount}
             collapsibleOpen={demo.expanded}
             collapsibleTriggerRef={collapsibleTriggerRef}
             copyButton={
               <GhostButton
                 layout="icon"
                 aria-label="Copy code"
-                onClick={demo.copy}
+                onClick={onCopy}
                 className="DemoCodeBlockCopyButton"
               >
-                {copyTimeout ? <CheckIcon /> : <CopyIcon />}
+                {demo.copied ? <CheckIcon /> : <CopyIcon />}
               </GhostButton>
             }
           />

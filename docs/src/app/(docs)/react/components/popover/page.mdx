@@ -6,9 +6,7 @@
   content="A high-quality, unstyled React popover component that displays an accessible popup anchored to a button."
 />
 
-import { DemoPopoverHero } from './demos/hero';
-
-<DemoPopoverHero />
+<Demo src="./demos/hero" />
 
 ## Anatomy
 
@@ -43,9 +41,7 @@ This example shows how you can configure the popover to open on hover using the 
 
 You can use the `delay` prop to specify how long to wait (in milliseconds) before the popover opens on hover.
 
-import { DemoPopoverOpenOnHover } from './demos/open-on-hover';
-
-<DemoPopoverOpenOnHover />
+<Demo src="./demos/open-on-hover" />
 
 ### Detached triggers
 
@@ -74,9 +70,7 @@ const demoPopover = Popover.createHandle();
 </Popover.Root>
 ```
 
-import { DemoPopoverDetachedTriggersSimple } from './demos/detached-triggers-simple';
-
-<DemoPopoverDetachedTriggersSimple />
+<Demo src="./demos/detached-triggers-simple" />
 
 ### Multiple triggers
 
@@ -161,9 +155,7 @@ When using multiple triggers, you have to manage which trigger is active with th
 Note that there is no separate `onTriggerIdChange` prop.
 Instead, the `onOpenChange` callback receives an additional argument, `eventDetails`, which contains the trigger element that initiated the state change.
 
-import { DemoPopoverDetachedTriggersControlled } from './demos/detached-triggers-controlled';
-
-<DemoPopoverDetachedTriggersControlled />
+<Demo src="./demos/detached-triggers-controlled" />
 
 ### Animating the Popover
 
@@ -191,9 +183,7 @@ Inside the `<Popover.Viewport>`, the content is further wrapped in `div`s with d
 
 You can use these attributes to style the enter and exit animations.
 
-import { DemoPopoverDetachedTriggersFull } from './demos/detached-triggers-full';
-
-<DemoPopoverDetachedTriggersFull />
+<Demo src="./demos/detached-triggers-full" />
 
 ## API reference
 

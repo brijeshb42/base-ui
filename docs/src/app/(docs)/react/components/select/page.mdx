@@ -6,9 +6,7 @@
   content="A high-quality, unstyled React select component for choosing a predefined value in a dropdown menu."
 />
 
-import { DemoSelectHero } from './demos/hero';
-
-<DemoSelectHero />
+<Demo src="./demos/hero" />
 
 ## Usage guidelines
 
@@ -186,18 +184,14 @@ const items = [
 
 Add the `multiple` prop to the `<Select.Root>` component to allow multiple selections.
 
-import { DemoSelectMultiple } from './demos/multiple';
-
-<DemoSelectMultiple />
+<Demo src="./demos/multiple" />
 
 ### Object values
 
 Select items can use objects as values instead of primitives.
 This lets you access the full object in custom render functions, and can avoid needing to specify `items` for lookup.
 
-import { DemoSelectObjectValues } from './demos/object-values';
-
-<DemoSelectObjectValues />
+<Demo src="./demos/object-values" />
 
 ### Grouped
 
@@ -226,9 +220,7 @@ const groups: ProduceGroupItem[] = [
 ];
 ```
 
-import { DemoSelectGrouped } from './demos/grouped';
-
-<DemoSelectGrouped />
+<Demo src="./demos/grouped" />
 
 ### Filtering [Preview]
 
@@ -264,9 +256,7 @@ Wrap `<Select.Root>` in `<Select.FilterProvider>`, add `<Select.Input>` to the p
 Label the input with `aria-label`, `aria-labelledby`, or a visible `<label>`.
 Type to narrow the items, then use the arrow keys to move through matching items.
 
-import { DemoSelectFilter } from './demos/filter';
-
-<DemoSelectFilter />
+<Demo src="./demos/filter" />
 
 #### Matching items
 

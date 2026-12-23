@@ -5,9 +5,7 @@
 
 Base UI form control components extend the native [constraint validation API](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#the-constraint-validation-api) so you can build forms for collecting user input or providing control over an interface. They also integrate seamlessly with third-party libraries like [React Hook Form](#react-hook-form) and [TanStack Form](#tanstack-form).
 
-import { DemoBaseUIForm } from './demos/hero';
-
-<DemoBaseUIForm />
+<Demo src="./demos/hero" />
 
 ## Naming form controls
 
@@ -394,9 +392,7 @@ Use `<Field.Error>` without `children` to automatically display the field's nati
 
 [React Hook Form](https://react-hook-form.com) is a popular library that you can integrate with Base UI to externally manage form and field state for your existing components.
 
-import { DemoReactHookForm } from './demos/react-hook-form';
-
-<DemoReactHookForm />
+<Demo src="./demos/react-hook-form" />
 
 ### Initialize the form
 
@@ -539,9 +535,7 @@ async function submitForm(data: FormValues) {
 
 [TanStack Form](https://tanstack.com/form/latest/docs/overview) is a form library with a function-based API for orchestrating validations that can also be integrated with Base UI.
 
-import { DemoTanstackForm } from './demos/tanstack-form';
-
-<DemoTanstackForm />
+<Demo src="./demos/tanstack-form" />
 
 ### Initialize the form
 

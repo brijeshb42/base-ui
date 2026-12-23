@@ -6,9 +6,7 @@
   content="A high-quality, unstyled React alert dialog component that requires a user response to proceed."
 />
 
-import { DemoAlertDialogHero } from './demos/hero';
-
-<DemoAlertDialogHero />
+<Demo src="./demos/hero" />
 
 ## Anatomy
 
@@ -59,9 +57,7 @@ const demoAlertDialog = AlertDialog.createHandle();
 </AlertDialog.Root>
 ```
 
-import { DemoAlertDialogDetachedTriggersSimple } from './demos/detached-triggers-simple';
-
-<DemoAlertDialogDetachedTriggersSimple />
+<Demo src="./demos/detached-triggers-simple" />
 
 ### Multiple triggers
 
@@ -132,17 +128,13 @@ When using multiple triggers, you have to manage which trigger is active with th
 Note that there is no separate `onTriggerIdChange` prop.
 Instead, the `onOpenChange` callback receives an additional argument, `eventDetails`, which contains the trigger element that initiated the state change.
 
-import { DemoAlertDialogDetachedTriggersControlled } from './demos/detached-triggers-controlled';
-
-<DemoAlertDialogDetachedTriggersControlled />
+<Demo src="./demos/detached-triggers-controlled" />
 
 ### Open from a menu
 
 In order to open a dialog using a menu, control the dialog state and open it imperatively using the `onClick` handler on the menu item.
 
-import { DemoAlertDialogOpenFromMenu } from './demos/open-from-menu';
-
-<DemoAlertDialogOpenFromMenu />
+<Demo src="./demos/open-from-menu" />
 
 ## API reference
 

@@ -350,11 +350,6 @@
       overflow: hidden;
       max-height: calc(5.7lh + 0.5rem); /* Display almost 6 code lines plus top padding */
     }
-    &[data-closed] code .frame:not([data-frame-type]),
-    &[data-closed] code .frame[data-frame-type='highlighted-unfocused'],
-    &[data-closed] code .frame[data-frame-type='focus-unfocused'] {
-      display: none;
-    }
   }
 
   .DemoSourceBrowser {
@@ -372,27 +367,7 @@
     }
 
     & code {
-      padding: 0.5rem 0;
-    }
-
-    & code .frame {
-      display: block;
-      padding-left: 0.75rem;
-      padding-right: 0.75rem;
-    }
-
-    & code .frame[data-lined] {
-      display: block;
-      white-space: normal;
-      padding-left: 0;
-      padding-right: 0;
-    }
-
-    & code .frame[data-lined] .line {
-      display: block;
-      white-space: pre;
-      padding-left: 0.75rem;
-      padding-right: 0.75rem;
+      padding: 0.5rem 0.75rem;
     }
   }
 

@@ -58,9 +58,9 @@ export function InstallationBlock(props: InstallationBlockProps) {
               <Code className="language-bash">
                 <span className="frame">
                   <span className="line">
-                    <span className="pl-en">{pm.value}</span>{' '}
-                    <span className="pl-smi">{pm.command}</span>{' '}
-                    <span className="pl-s">{props.package}</span>
+                    <span className="dk-function">{pm.value}</span>{' '}
+                    <span className="dk-variable">{pm.command}</span>{' '}
+                    <span className="dk-string">{props.package}</span>
                   </span>
                 </span>
               </Code>

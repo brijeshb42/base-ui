@@ -7,9 +7,7 @@
   content="A high-quality, unstyled React scroll area that provides a native scroll container with custom scrollbars."
 />
 
-import { DemoScrollAreaHero } from './demos/hero';
-
-<DemoScrollAreaHero />
+<Demo src="./demos/hero" />
 
 ## Usage guidelines
 
@@ -39,13 +37,9 @@ import { ScrollArea } from '@base-ui/react/scroll-area';
 
 Use `<ScrollArea.Corner>` to prevent the scrollbars from intersecting.
 
-import { DemoScrollAreaBoth } from './demos/both';
-
-<DemoScrollAreaBoth />
+<Demo src="./demos/both" />
 
 ### Gradient scroll fade
-
-import { DemoScrollAreaScrollFade } from './demos/scroll-fade';
 
 Use the viewport overflow CSS variables to drive a CSS mask, which gradually increases the fade as the user scrolls away from the edges.
 
@@ -80,7 +74,7 @@ When the fade is applied to `<ScrollArea.Viewport>` itself, the variables can be
 }
 ```
 
-<DemoScrollAreaScrollFade />
+<Demo src="./demos/scroll-fade" />
 
 ## API reference
 

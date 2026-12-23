@@ -6,9 +6,7 @@
   content="A high-quality, unstyled React combobox component that renders an input combined with a list of predefined items to select."
 />
 
-import { DemoComboboxHero } from './demos/hero';
-
-<DemoComboboxHero />
+<Demo src="./demos/hero" />
 
 ## Usage guidelines
 
@@ -142,9 +140,7 @@ const items = React.useMemo(
 );
 ```
 
-import { DemoComboboxCreateItems } from './demos/create-items';
-
-<DemoComboboxCreateItems />
+<Demo src="./demos/create-items" />
 
 As a rule of thumb, use primitive items for simple lists, object values when the selected record is useful application state, and `createItems()` when selection should use a stable primitive ID while rendering and filtering still use object records.
 
@@ -177,9 +173,7 @@ Include the selected user's record in `knownUsers` so its label remains availabl
 The combobox can allow multiple selections by adding the `multiple` prop to `<Combobox.Root>`.
 Selection chips are rendered with `<Combobox.Chip>` inside the input that can be removed.
 
-import { DemoComboboxMultiple } from './demos/multiple';
-
-<DemoComboboxMultiple />
+<Demo src="./demos/multiple" />
 
 In order for screen readers to announce how to reach and remove the chips, add `aria-description` to `<Combobox.Chip>` and `<Combobox.Input>`, alongside the `aria-label` on `<Combobox.Chips>` and `<Combobox.ChipRemove>`.
 Base UI does not ship these strings. Translate them together with the rest of your interface.
@@ -265,33 +259,25 @@ const groups: ProduceGroupItem[] = [
 ];
 ```
 
-import { DemoComboboxGrouped } from './demos/grouped';
-
-<DemoComboboxGrouped />
+<Demo src="./demos/grouped" />
 
 ### Async search (single)
 
 Load items from a remote source by fetching on input changes. Keep the selected item in the `items` list so it remains available while new results stream in. This pattern avoids needing to load items upfront.
 
-import { DemoComboboxAsyncSingle } from './demos/async-single';
-
-<DemoComboboxAsyncSingle />
+<Demo src="./demos/async-single" />
 
 ### Async search (multiple)
 
 Load items from a remote source by fetching on input changes while supporting multiple selections. Selected items remain available in the list while new matches stream in. This pattern avoids needing to load items upfront.
 
-import { DemoComboboxAsyncMultiple } from './demos/async-multiple';
-
-<DemoComboboxAsyncMultiple />
+<Demo src="./demos/async-multiple" />
 
 ### Virtualized
 
 Efficiently handle large datasets using a virtualization library like `@tanstack/react-virtual`.
 
-import { DemoComboboxVirtualized } from './demos/virtualized';
-
-<DemoComboboxVirtualized />
+<Demo src="./demos/virtualized" />
 
 #### Memoizing items
 

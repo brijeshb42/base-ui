@@ -6,9 +6,7 @@
   content="A high-quality, unstyled React drawer component with swipe-to-dismiss gestures."
 />
 
-import { DemoDrawerHero } from './demos/hero';
-
-<DemoDrawerHero />
+<Demo src="./demos/hero" />
 
 ## Usage guidelines
 
@@ -101,9 +99,7 @@ Positioning is handled by your styles. `swipeDirection` defaults to `"down"` for
 <Drawer.Root swipeDirection="right">
 ```
 
-import { DemoDrawerPosition } from './demos/position';
-
-<DemoDrawerPosition />
+<Demo src="./demos/position" />
 
 ### Nested drawers
 
@@ -111,9 +107,7 @@ Use the `[data-nested-drawer-open]` selector and the `--nested-drawers` CSS vari
 
 This demo stacks nested drawers using a constant peek so the frontmost drawer stays anchored to the bottom while the ones behind it are scaled down and lifted. It also uses the `--drawer-height` and `--drawer-frontmost-height` CSS variables to handle varying drawer heights.
 
-import { DemoDrawerNested } from './demos/nested';
-
-<DemoDrawerNested />
+<Demo src="./demos/nested" />
 
 ### Snap points
 
@@ -136,9 +130,7 @@ Apply the snap point offset in your styles when using vertical drawers:
 }
 ```
 
-import { DemoDrawerSnapPoints } from './demos/snap-points';
-
-<DemoDrawerSnapPoints />
+<Demo src="./demos/snap-points" />
 
 By default, the drawer can skip snap points when swiping quickly. Specify the `snapToSequentialPoints` prop to disable velocity-based skipping so the snap target is determined by drag distance (you can still drag past multiple points).
 
@@ -156,33 +148,25 @@ Wrap a bottom sheet in `<Drawer.VirtualKeyboardProvider>` to make it react to so
 </Drawer.Root>
 ```
 
-import { DemoDrawerVirtualKeyboardAware } from './demos/virtual-keyboard-aware';
-
-<DemoDrawerVirtualKeyboardAware />
+<Demo src="./demos/virtual-keyboard-aware" />
 
 ### Indent effect
 
 Scale the background down when any drawer opens by wrapping your app in `<Drawer.Provider>` and use `<Drawer.IndentBackground>` + `<Drawer.Indent>` at the top of your tree. Any `<Drawer.Root>` within the provider notifies it when it mounts, which activates the indent parts (they receive `[data-active]` state attributes).
 
-import { DemoDrawerIndentProvider } from './demos/indent-provider';
-
-<DemoDrawerIndentProvider />
+<Demo src="./demos/indent-provider" />
 
 ### Non-modal
 
 Set `modal={false}` to opt out of focus trapping and `disablePointerDismissal` to keep the drawer open on outside clicks.
 
-import { DemoDrawerNonModal } from './demos/non-modal';
-
-<DemoDrawerNonModal />
+<Demo src="./demos/non-modal" />
 
 ### Swipe to open
 
 Place `<Drawer.SwipeArea>` along the edge of the viewport to enable swipe-to-open gestures.
 
-import { DemoDrawerSwipeArea } from './demos/swipe-area';
-
-<DemoDrawerSwipeArea />
+<Demo src="./demos/swipe-area" />
 
 ### Detached triggers
 

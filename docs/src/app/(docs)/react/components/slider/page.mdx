@@ -6,9 +6,7 @@
   content="A high-quality, unstyled React slider component that works like a range input and is easy to style."
 />
 
-import { DemoSliderHero } from './demos/hero';
-
-<DemoSliderHero />
+<Demo src="./demos/hero" />
 
 ## Usage guidelines
 
@@ -92,25 +90,19 @@ To create a range slider:
 
 Thumbs can be configured to behave differently when they collide during pointer interactions using the `thumbCollisionBehavior` prop on `<Slider.Root>`.
 
-import { DemoSliderRangeSlider } from './demos/range-slider';
-
-<DemoSliderRangeSlider />
+<Demo src="./demos/range-slider" />
 
 ### Steps
 
 Use the `step` prop to snap the value to multiples of a given increment, and `largeStep` to control the increment when using Page Up/Page Down or Shift + Arrow Up/Arrow Down.
 
-import { DemoSliderSteps } from './demos/steps';
-
-<DemoSliderSteps />
+<Demo src="./demos/steps" />
 
 ### Marks
 
 Render your own tick marks, positioning each mark along the track as a percentage of the value range.
 
-import { DemoSliderMarks } from './demos/marks';
-
-<DemoSliderMarks />
+<Demo src="./demos/marks" />
 
 Marks are independent of the value's granularity—pair them with the [`step`](#steps) prop to snap the thumb to each mark.
 
@@ -120,17 +112,13 @@ Set `thumbAlignment="edge"` to inset the thumb such that its edge aligns with th
 
 A client-only alternative `thumbAlignment="edge-client-only"` can be used to reduce bundle size but only renders after React hydration.
 
-import { DemoSliderEdgeAlignment } from './demos/edge-alignment';
-
-<DemoSliderEdgeAlignment />
+<Demo src="./demos/edge-alignment" />
 
 ### Vertical
 
 Set `orientation="vertical"` on `<Slider.Root>` to build a vertical slider.
 
-import { DemoSliderVertical } from './demos/vertical';
-
-<DemoSliderVertical />
+<Demo src="./demos/vertical" />
 
 ## API reference
 

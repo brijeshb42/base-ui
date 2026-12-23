@@ -7,9 +7,7 @@
   content="A high-quality, unstyled React OTP field component for one-time password and verification code entry."
 />
 
-import { DemoOTPFieldHero } from './demos/hero';
-
-<DemoOTPFieldHero />
+<Demo src="./demos/hero" />
 
 ## Usage guidelines
 
@@ -63,18 +61,14 @@ Pass `autoSubmit` to submit the owning form automatically when all slots are fil
 Use `validationType="alphanumeric"` for recovery, backup, or invite codes that mix letters and
 numbers.
 
-import { DemoOTPFieldAlphanumeric } from './demos/alphanumeric';
-
-<DemoOTPFieldAlphanumeric />
+<Demo src="./demos/alphanumeric" />
 
 ### Grouped layouts
 
 Wrap subsets of inputs in your own layout elements and use `<OTPField.Separator>` when you
 want the code presented in smaller visual chunks such as `123-456`.
 
-import { DemoOTPFieldGrouped } from './demos/grouped';
-
-<DemoOTPFieldGrouped />
+<Demo src="./demos/grouped" />
 
 ### Custom normalization
 
@@ -85,17 +79,13 @@ full validation rule.
 
 Pair custom rules with `inputMode` for keyboard hints and `onValueInvalid` for rejected characters.
 
-import { DemoOTPFieldCustomNormalize } from './demos/custom-sanitize';
-
-<DemoOTPFieldCustomNormalize />
+<Demo src="./demos/custom-sanitize" />
 
 ### Masked entry
 
 Use `mask` when the code should be obscured while it is being typed.
 
-import { DemoOTPFieldPassword } from './demos/password';
-
-<DemoOTPFieldPassword />
+<Demo src="./demos/password" />
 
 ## API reference
 

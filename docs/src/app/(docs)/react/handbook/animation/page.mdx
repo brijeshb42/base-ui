@@ -97,9 +97,7 @@ Most popup components like Popover, Dialog, Tooltip, and Menu are removed from t
 - Specify `keepMounted` on the `<Portal>` part so Base UI doesn't remove it before the exit animation has played
 - Use the `render` prop to compose the `<Popup>` with `motion.div`
 
-import { DemoAnimatedPopoverMotionKeepMountedFalse } from './demos/animated-popover-motion-keep-mounted-false';
-
-<DemoAnimatedPopoverMotionKeepMountedFalse />
+<Demo src="./demos/animated-popover-motion-keep-mounted-false" />
 
 ```jsx title="animated-popover.tsx"
 function App() {
@@ -141,9 +139,7 @@ Components that specify `keepMounted` remain rendered in the DOM when they are c
 - Use the `render` prop to compose the `<Popup>` with `motion.div`
 - Animate the properties based on the `open` state, avoiding `<AnimatePresence>`
 
-import { DemoAnimatedPopoverMotionKeepMountedTrue } from './demos/animated-popover-motion-keep-mounted-true';
-
-<DemoAnimatedPopoverMotionKeepMountedTrue />
+<Demo src="./demos/animated-popover-motion-keep-mounted-true" />
 
 ```jsx title="animated-popover.tsx"
 function App() {
@@ -179,9 +175,7 @@ function App() {
 
 The Select component is removed from the DOM until its first interaction and stays in the DOM after that. To animate it with Motion, a mix of the two previous approaches is needed.
 
-import { DemoAnimatedSelectMotion } from './demos/animated-select-motion';
-
-<DemoAnimatedSelectMotion />
+<Demo src="./demos/animated-select-motion" />
 
 ### Manual unmounting
 
