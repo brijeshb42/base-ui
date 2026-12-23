@@ -1,4 +1,4 @@
-/** @satisfies {import('@mui/internal-docs-infra/abstractCreateTypes').OrderingConfig} */
+/** @satisfies {import('@mui/internal-docs-kit').ReferenceOrdering} */
 export const ordering = {
   cssVariables: [],
   dataAttributes: [
