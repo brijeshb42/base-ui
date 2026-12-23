@@ -1,10 +1,9 @@
 import * as React from 'react';
 import Link from 'next/link';
 import clsx from 'clsx';
-import type { SearchResult, SearchResults } from '@mui/internal-docs-infra/useSearch/types';
+import type { SearchResult, SearchResults } from '@mui/internal-docs-kit';
 import { Autocomplete } from '@base-ui/react/autocomplete';
 import { getDisplayTitle } from '../../utils/getDisplayTitle';
-import { normalizeSearchGroup } from './searchUtils';
 
 interface SearchResultsListClasses {
   group: string;
@@ -35,11 +34,9 @@ export function SearchResultsList({
   const renderGroup = React.useCallback(
     (group: SearchResults[number]) => (
       <Autocomplete.Group key={group.group} items={group.items} className={classes.group}>
-        {group.group !== 'Default' && (
-          <Autocomplete.GroupLabel className={classes.groupLabel}>
-            {normalizeSearchGroup(group.group)}
-          </Autocomplete.GroupLabel>
-        )}
+        <Autocomplete.GroupLabel className={classes.groupLabel}>
+          {group.group}
+        </Autocomplete.GroupLabel>
         <Autocomplete.Collection>
           {(result: SearchResult, i) => {
             const href = buildResultUrl(result);

@@ -1,17 +1,13 @@
 'use client';
 import * as React from 'react';
-import type { SearchResult } from '@mui/internal-docs-infra/useSearch/types';
+import type { SearchResult } from '@mui/internal-docs-kit';
 import { Autocomplete } from '@base-ui/react/autocomplete';
 import { Dialog } from '@base-ui/react/dialog';
 import { ScrollArea } from '@base-ui/react/scroll-area';
-import { useTimeout } from '@base-ui/utils/useTimeout';
 import { CornerDownLeft } from 'lucide-react';
 import { MagnifyingGlassIcon } from 'docs/src/icons/MagnifyingGlassIcon';
 import { handleModifiedEnterNavigation, searchResultToString } from './searchUtils';
-import { loadSearchSitemap } from './searchSitemap';
-import type { SearchSitemapLoader } from './searchSitemap';
 import { SearchResultsList } from './SearchResultsList';
-import { useDeferredSearchSitemap } from './useDeferredSearchSitemap';
 import { useDeferredEmptySearchResults } from './useDeferredEmptySearchResults';
 import { useDocsSearch } from './useDocsSearch';
 import { useSearchTracking } from './useSearchTracking';
@@ -31,42 +27,15 @@ export interface SearchDialogProps {
   handle: Dialog.Handle<unknown>;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  sitemap?: SearchSitemapLoader;
   triggerId: string | null;
 }
 
-export function SearchDialog({
-  handle,
-  open,
-  onOpenChange,
-  sitemap: sitemapImport = loadSearchSitemap,
-  triggerId,
-}: SearchDialogProps) {
+export function SearchDialog({ handle, open, onOpenChange, triggerId }: SearchDialogProps) {
   const [searchValue, setSearchValue] = React.useState('');
-  const [searchIndexActive, setSearchIndexActive] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement>(null);
-  const indexWarmupTimeout = useTimeout();
 
-  // Build the search index shortly after mount so the default results are ready
-  // before the first open, instead of popping in once the open transition
-  // completes. The delay keeps the index build from competing with hydration.
-  React.useEffect(() => {
-    indexWarmupTimeout.start(250, () => {
-      setSearchIndexActive(true);
-    });
-    return indexWarmupTimeout.clear;
-  }, [indexWarmupTimeout]);
-
-  const searchSitemap = useDeferredSearchSitemap(searchIndexActive, sitemapImport);
-  const {
-    results,
-    defaultResults,
-    buildResultUrl,
-    hasQuery,
-    isReady,
-    isSearchPending,
-    performSearch,
-  } = useDocsSearch(searchSitemap, searchValue);
+  const { results, defaultResults, buildResultUrl, hasQuery, isReady, isSearchPending } =
+    useDocsSearch(searchValue, open ? 'open' : 'closed');
   const searchTracking = useSearchTracking({
     open,
     onOpen: () => {
@@ -74,9 +43,6 @@ export function SearchDialog({
     },
     onClose: () => {
       setSearchValue('');
-      // The dialog stays mounted after closing, so reset the results while it's
-      // hidden. Otherwise reopening would show the previous query's results.
-      void performSearch('');
     },
   });
 
@@ -88,14 +54,6 @@ export function SearchDialog({
     results,
   });
 
-  const handleOpenChangeComplete = React.useCallback((nextOpen: boolean) => {
-    // Fallback in case the dialog is opened before the warmup timeout fires.
-    // Never deactivate: the built index persists and must stay ready for reopens.
-    if (nextOpen) {
-      setSearchIndexActive(true);
-    }
-  }, []);
-
   const handleAutocompleteEscape = React.useCallback(
     (open: boolean, eventDetails: Autocomplete.Root.ChangeEventDetails) => {
       if (!open && eventDetails.reason === 'escape-key') {
@@ -106,12 +64,11 @@ export function SearchDialog({
   );
 
   const handleValueChange = React.useCallback(
-    async (value: string) => {
+    (value: string) => {
       setSearchValue(value);
       searchTracking.handleSearchValueChange(value);
-      await performSearch(value);
     },
-    [performSearch, searchTracking],
+    [searchTracking],
   );
 
   const highlightedResultRef = React.useRef<SearchResult | undefined>(undefined);
@@ -165,13 +122,7 @@ export function SearchDialog({
   }
 
   return (
-    <Dialog.Root
-      handle={handle}
-      open={open}
-      onOpenChange={onOpenChange}
-      onOpenChangeComplete={handleOpenChangeComplete}
-      triggerId={triggerId}
-    >
+    <Dialog.Root handle={handle} open={open} onOpenChange={onOpenChange} triggerId={triggerId}>
       <Dialog.Portal>
         <Dialog.Backdrop className="SearchBackdrop" />
         <Dialog.Viewport className="SearchViewport">
