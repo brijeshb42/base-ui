@@ -1,16 +1,17 @@
 import * as React from 'react';
-import clsx from 'clsx';
 import * as CodeBlock from './components/CodeBlock';
 import * as Table from './components/Table';
 import * as QuickNav from './components/QuickNav/QuickNav';
-import { Code } from './components/Code';
+import { InlineCode } from './components/Code';
 import { Link } from './components/Link';
 import { HeadingLink } from './components/HeadingLink';
+import { PageIndex } from './components/PageIndex';
 import { Subtitle } from './components/Subtitle/Subtitle';
-import { TypeRef } from './components/TypeRef';
-import { TypePropRef } from './components/TypePropRef';
+import { Reference } from './components/ReferenceTable/ReferenceTable';
 import { Kbd } from './components/Kbd/Kbd';
-import { CodeBlockPreComputed } from './components/CodeBlock/CodeBlockPreComputed';
+import { DocsCodeBlock } from './components/CodeBlock/DocsCodeBlock';
+import { Demo } from './components/Demo/Demo';
+import { proseComponents } from './mdx/proseComponents';
 import './css/mdx-components.css';
 
 interface MDXComponents {
@@ -57,9 +58,9 @@ function Heading({
 
 // Maintain spacing between MDX components here
 export const mdxComponentsCommon: MDXComponents = {
+  ...proseComponents,
   a: Link,
-  em: (props) => <em className="MdEm" {...props} />,
-  code: (props) => <Code {...props} className={clsx('MdCode', props.className)} />,
+  code: InlineCode,
   h1: (props) => (
     // Do not wrap heading tags in divs, that confuses Safari Reader
     <Heading as="h1" className="MdH1" {...props} />
@@ -69,10 +70,6 @@ export const mdxComponentsCommon: MDXComponents = {
   h4: (props) => <Heading as="h4" className="MdH4" {...props} />,
   h5: (props) => <Heading as="h5" className="MdH5" {...props} />,
   h6: (props) => <Heading as="h6" className="MdH6" {...props} />,
-  p: (props) => <p className="MdP" {...props} />,
-  li: (props) => <li className="MdListItem" {...props} />,
-  ul: (props) => <ul className="MdUl" {...props} />,
-  ol: (props) => <ol className="MdOl" {...props} />,
   kbd: Kbd,
   figure: (props) => <figure className="MdFigure" {...props} />,
   hr: (props) => <hr className="MdHr" {...props} />,
@@ -81,27 +78,17 @@ export const mdxComponentsCommon: MDXComponents = {
     if (props.name === 'description' && String(props.content).length > 170) {
       throw new Error("Meta description shouldn't be longer than 170 chars");
     }
-    // At build time, `transformMarkdownMetadata` extracts <Meta> attributes
-    // and injects them as `export const metadata = { ... }` into the compiled
-    // MDX. Next.js picks that export up and emits the <meta> tag itself, so
-    // rendering one here would produce a duplicate.
+    // docs-kit reads <Meta> into the exported metadata, so rendering a tag here
+    // would duplicate it.
     return null;
   },
 };
 
 export const mdxComponents: MDXComponents = {
   ...mdxComponentsCommon,
-  pre: ({ tabIndex, ...props }) => {
-    if ('data-precompute' in props) {
-      return (
-        <CodeBlock.Root className="MdFigure">
-          <CodeBlockPreComputed {...props} />
-        </CodeBlock.Root>
-      );
-    }
-
-    return <CodeBlock.Pre {...props} />;
-  },
+  pre: ({ tabIndex, ...props }) => <CodeBlock.Pre {...props} />,
+  CodeBlock: DocsCodeBlock,
+  Demo,
   table: (props) => <Table.Root className="MdTable" {...props} />,
   thead: Table.Head,
   tbody: Table.Body,
@@ -110,8 +97,8 @@ export const mdxComponents: MDXComponents = {
     props.scope === 'row' ? <Table.RowHeader {...props} /> : <Table.ColumnHeader {...props} />,
   td: Table.Cell,
   // Custom components
-  TypeRef,
-  TypePropRef,
+  Reference,
+  PageIndex,
   QuickNav,
   Subtitle: (props) => <Subtitle {...props} />,
 };

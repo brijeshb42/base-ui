@@ -230,51 +230,49 @@ Avoid sizing `<Toast.Content>` to the root's height (such as `height: 100%`), as
 
 ## API reference
 
-import { TypesToast, TypesToastAdditional } from './types';
-
 ### Provider
 
-<TypesToast.Provider />
+<Reference of="@base-ui/react/toast" part="Provider" />
 
 ### Portal
 
-<TypesToast.Portal />
+<Reference of="@base-ui/react/toast" part="Portal" />
 
 ### Viewport
 
-<TypesToast.Viewport />
+<Reference of="@base-ui/react/toast" part="Viewport" />
 
 ### Root
 
-<TypesToast.Root />
+<Reference of="@base-ui/react/toast" part="Root" />
 
 ### Content
 
-<TypesToast.Content />
+<Reference of="@base-ui/react/toast" part="Content" />
 
 ### Title
 
-<TypesToast.Title />
+<Reference of="@base-ui/react/toast" part="Title" />
 
 ### Description
 
-<TypesToast.Description />
+<Reference of="@base-ui/react/toast" part="Description" />
 
 ### Action
 
-<TypesToast.Action />
+<Reference of="@base-ui/react/toast" part="Action" />
 
 ### Close
 
-<TypesToast.Close />
+<Reference of="@base-ui/react/toast" part="Close" />
 
 ### Positioner
 
-<TypesToast.Positioner />
+<Reference of="@base-ui/react/toast" part="Positioner" />
 
 ### Arrow
 
-<TypesToast.Arrow />
+<Reference of="@base-ui/react/toast" part="Arrow" />
 
 ## useToastManager
 
@@ -284,7 +282,7 @@ Manages toasts, called inside of a `<Toast.Provider>`.
 const toastManager = Toast.useToastManager();
 ```
 
-<TypesToast.useToastManager hideDescription />
+<Reference of="@base-ui/react/toast" part="useToastManager" hideDescription />
 
 ### `add` method
 
@@ -413,7 +411,9 @@ See full [`promise` method](#ToastuseToastManager-promise)
 
 ## Additional types
 
-<TypesToastAdditional
+<Reference
+  of="@base-ui/react/toast"
+  part="$additional"
   showAdditionalTypes={['toastmanageraddoptions', 'toastmanagerupdateoptions']}
 />
 

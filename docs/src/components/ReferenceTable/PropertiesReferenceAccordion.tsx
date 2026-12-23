@@ -1,14 +1,14 @@
 import * as React from 'react';
 import clsx from 'clsx';
 import { visuallyHidden } from '@base-ui/utils/visuallyHidden';
-import type { EnhancedProperty } from '@mui/internal-docs-infra/useTypes';
-import { stringOrHastToString } from '@mui/internal-docs-infra/pipeline/hastUtils';
 import { Link } from 'docs/src/components/Link';
+import type { PropertyView } from './referenceView';
 import * as Accordion from '../Accordion';
 import * as DescriptionList from '../DescriptionList';
 import { TableCode } from '../TableCode';
+import { RowIcon } from './RowIcon';
 
-interface ProcessedClassProperty extends EnhancedProperty {
+interface ProcessedClassProperty extends PropertyView {
   isStatic?: boolean;
   readonly?: boolean;
 }
@@ -49,11 +49,9 @@ export function PropertiesReferenceAccordion({ data, name: partName, ...props }:
         const displayDetailedType = prop.detailedType ?? prop.type;
 
         // anchor hash for each property
-        const id = `${partName}-${name}`;
+        const id = prop.id;
 
-        const shortTypeText = prop.shortType
-          ? stringOrHastToString(prop.shortType as string)
-          : 'type';
+        const shortTypeText = prop.typeText ?? 'type';
 
         // Build modifiers string
         const modifiers: string[] = [];
@@ -88,20 +86,10 @@ export function PropertiesReferenceAccordion({ data, name: partName, ...props }:
                 </Accordion.Scrollable>
               )}
               <Accordion.Scrollable className="ReferenceDefaultCell">
-                <TableCode style={{ color: 'var(--color-docs-infra-syntax-nullish)' }}>
-                  {modifiersText}
-                </TableCode>
+                <TableCode style={{ color: 'var(--color-gray)' }}>{modifiersText}</TableCode>
               </Accordion.Scrollable>
               <span className="ReferenceIconWrap">
-                <svg
-                  className="AccordionIcon ReferenceIcon"
-                  width="10"
-                  height="10"
-                  viewBox="0 0 10 10"
-                  fill="none"
-                >
-                  <path d="M1 3.5L5 7.5L9 3.5" stroke="currentColor" />
-                </svg>
+                <RowIcon />
               </span>
             </Accordion.Trigger>
             <Accordion.Panel>

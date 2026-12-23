@@ -1,7 +1,7 @@
 import 'server-only';
 import path from 'node:path';
 import { globby } from 'globby';
-import type { ExtractedMetadata } from '@mui/internal-docs-infra/pipeline/transformMarkdownMetadata/types';
+import type { Metadata } from 'next';
 
 import { authors } from 'docs/src/data/authors';
 import type { Author, AuthorId } from 'docs/src/data/authors';
@@ -13,7 +13,7 @@ type BlogPostMetadata = {
 };
 
 type BlogPostModule = typeof MDXModule & {
-  metadata: ExtractedMetadata;
+  metadata: Metadata;
   post: BlogPostMetadata;
 };
 
@@ -37,7 +37,7 @@ export async function getPosts() {
         throw new Error(`Blog post "${slug}": set post.publishedAt to a valid Date.`);
       }
 
-      const metadataTitle = metadata.title ?? '';
+      const metadataTitle = typeof metadata.title === 'string' ? metadata.title : '';
       const title = metadataTitle.replace(/ · Base UI$/, '');
 
       return {
@@ -45,7 +45,7 @@ export async function getPosts() {
         Content,
         metadata,
         title,
-        description: metadata.description,
+        description: metadata.description ?? undefined,
         authors: post.authors.map((id): Author => {
           if (!Object.hasOwn(authors, id)) {
             throw new Error(

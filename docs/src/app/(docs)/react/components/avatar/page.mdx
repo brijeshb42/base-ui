@@ -69,25 +69,27 @@ With `keepMounted`, the image is part of the server-rendered HTML and starts loa
 
 ## API reference
 
-import { TypesAvatar, TypesAvatarAdditional } from './types';
-
 ### Root
 
-<TypesAvatar.Root />
+<Reference of="@base-ui/react/avatar" part="Root" />
 
 ### Image
 
-<TypesAvatar.Image />
+<Reference of="@base-ui/react/avatar" part="Image" />
 
 ### Fallback
 
-<TypesAvatar.Fallback />
+<Reference of="@base-ui/react/avatar" part="Fallback" />
 
 [//]: # '@exclude-table-of-contents'
 
 ## Additional types
 
-<TypesAvatarAdditional showAdditionalTypes={['imageloadingstatus']} />
+<Reference
+  of="@base-ui/react/avatar"
+  part="$additional"
+  showAdditionalTypes={['imageloadingstatus']}
+/>
 
 export const metadata = {
   keywords: [

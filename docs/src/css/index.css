@@ -38,7 +38,7 @@
 @import '../components/DescriptionList.css';
 @import '../components/ReferenceTable/ReferenceTable.css';
 
-@import './syntax.css';
+@import '@mui/internal-docs-kit/syntax.css' layer(components);
 
 @import './utilities/index.css';
 
