@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`mdxToMarkdown > should transform Accordion MDX content to markdown with metadata 1`] = `
+exports[`toPageMarkdown > converts a component page 1`] = `
 "# Accordion
 
 
@@ -886,7 +886,7 @@ Renders a \`<div>\` element.
 | loopFocus        | \`boolean\`                                                                                           | -            | Deprecated following the [APG guidance update](https://github.com/w3c/aria-practices/pull/3434)&#xA;to remove roving focus. This prop no longer affects keyboard focus behavior.                            |
 | multiple         | \`boolean\`                                                                                           | \`false\`      | Whether multiple items can be open at the same time.                                                                                                                                                        |
 | disabled         | \`boolean\`                                                                                           | \`false\`      | Whether the component should ignore user interaction.                                                                                                                                                       |
-| orientation      | \`Orientation\`                                                                                       | \`'vertical'\` | Deprecated following the [APG guidance update](https://github.com/w3c/aria-practices/pull/3434)&#xA;to remove roving focus. This prop no longer affects keyboard focus behavior.                            |
+| orientation      | \`'horizontal' \\| 'vertical'\`                                                                        | \`'vertical'\` | Deprecated following the [APG guidance update](https://github.com/w3c/aria-practices/pull/3434)&#xA;to remove roving focus. This prop no longer affects keyboard focus behavior.                            |
 | className        | \`string \\| ((state: Accordion.Root.State<Value>) => string \\| undefined)\`                           | -            | CSS class applied to the element, or a function that&#xA;returns a class based on the component's state.                                                                                                    |
 | style            | \`React.CSSProperties \\| ((state: Accordion.Root.State<Value>) => React.CSSProperties \\| undefined)\` | -            | Style applied to the element, or a function that&#xA;returns a style object based on the component's state.                                                                                                 |
 | keepMounted      | \`boolean\`                                                                                           | \`false\`      | Whether to keep the element in the DOM while the panel is closed.&#xA;This prop is ignored when \`hiddenUntilFound\` is used.                                                                                 |
@@ -901,7 +901,7 @@ Renders a \`<div>\` element.
 
 ### Root.Props
 
-Re-export of [Root](#root) props.
+Re-export of [Root](/react/components/accordion) props.
 
 ### Root.State
 
@@ -923,7 +923,7 @@ type AccordionRootState<TValue = any> = {
    * This state no longer affects keyboard focus behavior.
    * @deprecated
    */
-  orientation: Orientation;
+  orientation: 'horizontal' | 'vertical';
 };
 \`\`\`
 
@@ -936,10 +936,7 @@ type AccordionRootChangeEventReason = 'trigger-press' | 'none';
 ### Root.ChangeEventDetails
 
 \`\`\`typescript
-type AccordionRootChangeEventDetails = (
-  | { reason: 'trigger-press'; event: MouseEvent | PointerEvent | TouchEvent | KeyboardEvent }
-  | { reason: 'none'; event: Event }
-) & {
+type AccordionRootChangeEventDetails = ({ reason: 'none'; event: Event } | { reason: 'trigger-press'; event: KeyboardEvent | MouseEvent | PointerEvent | TouchEvent }) & {
   /** Cancels Base UI from handling the event. */
   cancel: () => void;
   /** Allows the event to propagate in cases where Base UI will stop the propagation. */
@@ -962,62 +959,6 @@ type AccordionRootChangeEventDetails = (
 
 \`\`\`typescript
 type AccordionRootValue<TValue = any> = TValue[];
-\`\`\`
-
-### Trigger
-
-A button that opens and closes the corresponding panel.
-Renders a \`<button>\` element.
-
-**Trigger Props:**
-
-| Prop         | Type                                                                                            | Default | Description                                                                                                                                                                                   |
-| :----------- | :---------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| nativeButton | \`boolean\`                                                                                       | \`true\`  | Whether the component renders a native \`<button>\` element when replacing it&#xA;via the \`render\` prop.&#xA;Set to \`false\` if the rendered element is not a button (for example, \`<div>\`).     |
-| className    | \`string \\| ((state: Accordion.Trigger.State) => string \\| undefined)\`                           | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component's state.                                                                                      |
-| style        | \`React.CSSProperties \\| ((state: Accordion.Trigger.State) => React.CSSProperties \\| undefined)\` | -       | Style applied to the element, or a function that&#xA;returns a style object based on the component's state.                                                                                   |
-| render       | \`ReactElement \\| ((props: HTMLProps, state: Accordion.Trigger.State) => ReactElement)\`          | -       | Allows you to replace the component's HTML element&#xA;with a different tag, or compose it with another component. Accepts a \`ReactElement\` or a function that returns the element to render. |
-
-**Trigger Data Attributes:**
-
-| Attribute       | Type     | Description                                                 |
-| :-------------- | :------- | :---------------------------------------------------------- |
-| data-panel-open | -        | Present when the accordion panel is open.                   |
-| data-disabled   | -        | Present when the trigger or its accordion item is disabled. |
-| data-index      | \`number\` | Indicates the index of the accordion item.                  |
-
-### Trigger.Props
-
-Re-export of [Trigger](#trigger) props.
-
-### Trigger.State
-
-\`\`\`typescript
-type AccordionTriggerState = {
-  /** Whether the accordion item's panel is currently hidden. */
-  hidden: boolean;
-  /** The item index. */
-  index: number;
-  /** Whether the component is open. */
-  open: boolean;
-  /**
-   * The current value.
-   * Treat it as read-only: it may be a shared frozen array when no value is set.
-   */
-  value: any[];
-  /** Whether the component should ignore user interaction. */
-  disabled: boolean;
-  /**
-   * The component orientation.
-   *
-   * Deprecated following the [APG guidance update](https://github.com/w3c/aria-practices/pull/3434)
-   * to remove roving focus.
-   *
-   * This state no longer affects keyboard focus behavior.
-   * @deprecated
-   */
-  orientation: Orientation;
-};
 \`\`\`
 
 ### Item
@@ -1056,7 +997,7 @@ Renders a \`<div>\` element.
 
 ### Item.Props
 
-Re-export of [Item](#item) props.
+Re-export of [Item](/react/components/accordion) props.
 
 ### Item.State
 
@@ -1084,7 +1025,7 @@ type AccordionItemState = {
    * This state no longer affects keyboard focus behavior.
    * @deprecated
    */
-  orientation: Orientation;
+  orientation: 'horizontal' | 'vertical';
 };
 \`\`\`
 
@@ -1097,10 +1038,7 @@ type AccordionItemChangeEventReason = 'trigger-press' | 'none';
 ### Item.ChangeEventDetails
 
 \`\`\`typescript
-type AccordionItemChangeEventDetails = (
-  | { reason: 'trigger-press'; event: MouseEvent | PointerEvent | TouchEvent | KeyboardEvent }
-  | { reason: 'none'; event: Event }
-) & {
+type AccordionItemChangeEventDetails = ({ reason: 'none'; event: Event } | { reason: 'trigger-press'; event: KeyboardEvent | MouseEvent | PointerEvent | TouchEvent }) & {
   /** Cancels Base UI from handling the event. */
   cancel: () => void;
   /** Allows the event to propagate in cases where Base UI will stop the propagation. */
@@ -1142,18 +1080,12 @@ Renders an \`<h3>\` element.
 
 ### Header.Props
 
-Re-export of [Header](#header) props.
+Re-export of [Header](/react/components/accordion) props.
 
 ### Header.State
 
 \`\`\`typescript
 type AccordionHeaderState = {
-  /** Whether the accordion item's panel is currently hidden. */
-  hidden: boolean;
-  /** The item index. */
-  index: number;
-  /** Whether the component is open. */
-  open: boolean;
   /**
    * The current value.
    * Treat it as read-only: it may be a shared frozen array when no value is set.
@@ -1170,7 +1102,69 @@ type AccordionHeaderState = {
    * This state no longer affects keyboard focus behavior.
    * @deprecated
    */
-  orientation: Orientation;
+  orientation: 'horizontal' | 'vertical';
+  /** Whether the accordion item's panel is currently hidden. */
+  hidden: boolean;
+  /** The item index. */
+  index: number;
+  /** Whether the component is open. */
+  open: boolean;
+};
+\`\`\`
+
+### Trigger
+
+A button that opens and closes the corresponding panel.
+Renders a \`<button>\` element.
+
+**Trigger Props:**
+
+| Prop         | Type                                                                                            | Default | Description                                                                                                                                                                                   |
+| :----------- | :---------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| nativeButton | \`boolean\`                                                                                       | \`true\`  | Whether the component renders a native \`<button>\` element when replacing it&#xA;via the \`render\` prop.&#xA;Set to \`false\` if the rendered element is not a button (for example, \`<div>\`).     |
+| className    | \`string \\| ((state: Accordion.Trigger.State) => string \\| undefined)\`                           | -       | CSS class applied to the element, or a function that&#xA;returns a class based on the component's state.                                                                                      |
+| style        | \`React.CSSProperties \\| ((state: Accordion.Trigger.State) => React.CSSProperties \\| undefined)\` | -       | Style applied to the element, or a function that&#xA;returns a style object based on the component's state.                                                                                   |
+| render       | \`ReactElement \\| ((props: HTMLProps, state: Accordion.Trigger.State) => ReactElement)\`          | -       | Allows you to replace the component's HTML element&#xA;with a different tag, or compose it with another component. Accepts a \`ReactElement\` or a function that returns the element to render. |
+
+**Trigger Data Attributes:**
+
+| Attribute       | Type     | Description                                                 |
+| :-------------- | :------- | :---------------------------------------------------------- |
+| data-panel-open | -        | Present when the accordion panel is open.                   |
+| data-disabled   | -        | Present when the trigger or its accordion item is disabled. |
+| data-index      | \`number\` | Indicates the index of the accordion item.                  |
+
+### Trigger.Props
+
+Re-export of [Trigger](/react/components/accordion) props.
+
+### Trigger.State
+
+\`\`\`typescript
+type AccordionTriggerState = {
+  /**
+   * The current value.
+   * Treat it as read-only: it may be a shared frozen array when no value is set.
+   */
+  value: any[];
+  /** Whether the component should ignore user interaction. */
+  disabled: boolean;
+  /**
+   * The component orientation.
+   *
+   * Deprecated following the [APG guidance update](https://github.com/w3c/aria-practices/pull/3434)
+   * to remove roving focus.
+   *
+   * This state no longer affects keyboard focus behavior.
+   * @deprecated
+   */
+  orientation: 'horizontal' | 'vertical';
+  /** Whether the accordion item's panel is currently hidden. */
+  hidden: boolean;
+  /** The item index. */
+  index: number;
+  /** Whether the component is open. */
+  open: boolean;
 };
 \`\`\`
 
@@ -1209,20 +1203,14 @@ Renders a \`<div>\` element.
 
 ### Panel.Props
 
-Re-export of [Panel](#panel) props.
+Re-export of [Panel](/react/components/accordion) props.
 
 ### Panel.State
 
 \`\`\`typescript
 type AccordionPanelState = {
   /** The transition status of the component. */
-  transitionStatus: TransitionStatus;
-  /** Whether the accordion item's panel is currently hidden. */
-  hidden: boolean;
-  /** The item index. */
-  index: number;
-  /** Whether the component is open. */
-  open: boolean;
+  transitionStatus: 'starting' | 'ending' | 'idle' | undefined;
   /**
    * The current value.
    * Treat it as read-only: it may be a shared frozen array when no value is set.
@@ -1239,15 +1227,19 @@ type AccordionPanelState = {
    * This state no longer affects keyboard focus behavior.
    * @deprecated
    */
-  orientation: Orientation;
+  orientation: 'horizontal' | 'vertical';
+  /** Whether the accordion item's panel is currently hidden. */
+  hidden: boolean;
+  /** The item index. */
+  index: number;
+  /** Whether the component is open. */
+  open: boolean;
 };
 \`\`\`
 
 ## Additional Types
 
 ### AccordionHeaderDataAttributes
-
-Data attributes of [Header](#header).
 
 \`\`\`typescript
 declare namespace AccordionHeaderDataAttributes {
@@ -1265,8 +1257,6 @@ declare namespace AccordionHeaderDataAttributes {
 
 ### AccordionItemDataAttributes
 
-Data attributes of [Item](#item).
-
 \`\`\`typescript
 declare namespace AccordionItemDataAttributes {
   /**
@@ -1282,8 +1272,6 @@ declare namespace AccordionItemDataAttributes {
 \`\`\`
 
 ### AccordionPanelCssVariables
-
-CSS variables of [Panel](#panel).
 
 \`\`\`typescript
 declare namespace AccordionPanelCssVariables {
@@ -1301,8 +1289,6 @@ declare namespace AccordionPanelCssVariables {
 \`\`\`
 
 ### AccordionPanelDataAttributes
-
-Data attributes of [Panel](#panel).
 
 \`\`\`typescript
 declare namespace AccordionPanelDataAttributes {
@@ -1326,8 +1312,6 @@ declare namespace AccordionPanelDataAttributes {
 
 ### AccordionRootDataAttributes
 
-Data attributes of [Root](#root).
-
 \`\`\`typescript
 declare namespace AccordionRootDataAttributes {
   /** Present when the accordion is disabled. */
@@ -1338,8 +1322,6 @@ declare namespace AccordionRootDataAttributes {
 \`\`\`
 
 ### AccordionTriggerDataAttributes
-
-Data attributes of [Trigger](#trigger).
 
 \`\`\`typescript
 declare namespace AccordionTriggerDataAttributes {
@@ -1360,57 +1342,10 @@ declare namespace AccordionTriggerDataAttributes {
 \`\`\`typescript
 type AccordionValue<Value = any> = Value[];
 \`\`\`
-
-## External Types
-
-### Orientation
-
-\`\`\`typescript
-type Orientation = 'horizontal' | 'vertical';
-\`\`\`
-
-## Export Groups
-
-- \`Accordion.Root\`: \`Accordion.Root\`, \`Accordion.Root.Value\`, \`Accordion.Root.State\`, \`Accordion.Root.Props\`, \`Accordion.Root.ChangeEventReason\`, \`Accordion.Root.ChangeEventDetails\`
-- \`Accordion.Item\`: \`Accordion.Item\`, \`Accordion.Item.State\`, \`Accordion.Item.Props\`, \`Accordion.Item.ChangeEventReason\`, \`Accordion.Item.ChangeEventDetails\`
-- \`Accordion.Header\`: \`Accordion.Header\`, \`Accordion.Header.State\`, \`Accordion.Header.Props\`
-- \`Accordion.Trigger\`: \`Accordion.Trigger\`, \`Accordion.Trigger.State\`, \`Accordion.Trigger.Props\`
-- \`Accordion.Panel\`: \`Accordion.Panel\`, \`Accordion.Panel.State\`, \`Accordion.Panel.Props\`
-- \`Default\`: \`AccordionRootDataAttributes\`, \`AccordionItemDataAttributes\`, \`AccordionHeaderDataAttributes\`, \`AccordionTriggerDataAttributes\`, \`AccordionPanelCssVariables\`, \`AccordionPanelDataAttributes\`, \`AccordionValue\`, \`AccordionRootState\`, \`AccordionRootProps\`, \`AccordionRootChangeEventReason\`, \`AccordionRootChangeEventDetails\`, \`AccordionItemState\`, \`AccordionItemProps\`, \`AccordionItemChangeEventReason\`, \`AccordionItemChangeEventDetails\`, \`AccordionHeaderState\`, \`AccordionHeaderProps\`, \`AccordionTriggerState\`, \`AccordionTriggerProps\`, \`AccordionPanelState\`, \`AccordionPanelProps\`
-
-## Canonical Types
-
-Maps \`Canonical\`: \`Alias\` — Use Canonical when its namespace is already imported; otherwise use Alias.
-
-- \`Accordion.Root.State\`: \`AccordionRootState\`
-- \`Accordion.Root.Props\`: \`AccordionRootProps\`
-- \`Accordion.Root.ChangeEventReason\`: \`AccordionRootChangeEventReason\`
-- \`Accordion.Root.ChangeEventDetails\`: \`AccordionRootChangeEventDetails\`
-- \`Accordion.Item.State\`: \`AccordionItemState\`
-- \`Accordion.Item.Props\`: \`AccordionItemProps\`
-- \`Accordion.Item.ChangeEventReason\`: \`AccordionItemChangeEventReason\`
-- \`Accordion.Item.ChangeEventDetails\`: \`AccordionItemChangeEventDetails\`
-- \`Accordion.Header.State\`: \`AccordionHeaderState\`
-- \`Accordion.Header.Props\`: \`AccordionHeaderProps\`
-- \`Accordion.Trigger.State\`: \`AccordionTriggerState\`
-- \`Accordion.Trigger.Props\`: \`AccordionTriggerProps\`
-- \`Accordion.Panel.State\`: \`AccordionPanelState\`
-- \`Accordion.Panel.Props\`: \`AccordionPanelProps\`
-
-## External Type Links
-
-Maps \`Type\`: \`URL\` — the docs of a built-in type the page references.
-
-- \`Element\`: [https://developer.mozilla.org/docs/Web/API/Element](https://developer.mozilla.org/docs/Web/API/Element)
-- \`Event\`: [https://developer.mozilla.org/docs/Web/API/Event](https://developer.mozilla.org/docs/Web/API/Event)
-- \`KeyboardEvent\`: [https://developer.mozilla.org/docs/Web/API/KeyboardEvent](https://developer.mozilla.org/docs/Web/API/KeyboardEvent)
-- \`MouseEvent\`: [https://developer.mozilla.org/docs/Web/API/MouseEvent](https://developer.mozilla.org/docs/Web/API/MouseEvent)
-- \`PointerEvent\`: [https://developer.mozilla.org/docs/Web/API/PointerEvent](https://developer.mozilla.org/docs/Web/API/PointerEvent)
-- \`TouchEvent\`: [https://developer.mozilla.org/docs/Web/API/TouchEvent](https://developer.mozilla.org/docs/Web/API/TouchEvent)
 "
 `;
 
-exports[`mdxToMarkdown > should transform Direction Provider MDX content to markdown with metadata 1`] = `
+exports[`toPageMarkdown > converts a utility page 1`] = `
 "# Direction Provider
 
 
@@ -1565,12 +1500,12 @@ Enables RTL behavior for Base UI components.
 
 | Prop      | Type              | Default | Description                       |
 | :-------- | :---------------- | :------ | :-------------------------------- |
-| direction | \`TextDirection\`   | \`'ltr'\` | The reading direction of the text |
-| children  | \`React.ReactNode\` | -       | -                                 |
+| direction | \`'ltr' \\| 'rtl'\`  | \`'ltr'\` | The reading direction of the text |
+| children  | \`React.ReactNode\` | -       |                                   |
 
 ### DirectionProvider.Props
 
-Re-export of [DirectionProvider](#directionprovider) props.
+Re-export of [DirectionProvider](/react/utils/direction-provider) props.
 
 ### DirectionProvider.State
 
@@ -1580,26 +1515,18 @@ type DirectionProviderState = {};
 
 ### useDirection
 
+Use this hook to read the current text direction. This is useful for wrapping portaled components that may be rendered outside your application root and are unaffected by the \`dir\` attribute set within.
+
 **useDirection Return Value:**
 
-\`\`\`tsx
-type ReturnValue = TextDirection;
+\`\`\`typescript
+TextDirection
 \`\`\`
-
-## Additional Types
 
 ### TextDirection
 
 \`\`\`typescript
 type TextDirection = 'ltr' | 'rtl';
 \`\`\`
-
-## Canonical Types
-
-Maps \`Canonical\`: \`Alias\` — Use Canonical when its namespace is already imported; otherwise use Alias.
-
-- \`DirectionProvider.Props\`: \`DirectionProviderProps\`
-
-Use this hook to read the current text direction. This is useful for wrapping portaled components that may be rendered outside your application root and are unaffected by the \`dir\` attribute set within.
 "
 `;

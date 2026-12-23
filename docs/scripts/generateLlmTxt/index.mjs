@@ -12,8 +12,10 @@ import remarkGfm from 'remark-gfm';
 import remarkStringify from 'remark-stringify';
 import { visit } from 'unist-util-visit';
 import { errorCodesToMarkdown } from '@mui/internal-code-infra/error-codes';
+import { preparePages } from '@mui/internal-docs-kit/node';
+import docsConfig from '../../docs-kit.config.mjs';
 import { createFileContent } from './createFileContent.mjs';
-import { mdxToMarkdown } from './mdxToMarkdown.mjs';
+import { toPageMarkdown } from './pageMarkdown.mjs';
 import { resolveUrl, isAbsoluteUrl } from './resolver.mjs';
 // eslint-disable-next-line import/extensions
 import { releases } from '../../src/data/releases.ts';
@@ -23,6 +25,9 @@ const MDX_SOURCE_DIR = path.join(PROJECT_ROOT, 'src/app/(docs)/react');
 const OUTPUT_BASE_DIR = path.join(PROJECT_ROOT, 'public');
 const OUTPUT_REACT_DIR = path.join(OUTPUT_BASE_DIR, 'react');
 const ERROR_CODES_PATH = path.join(PROJECT_ROOT, 'data/errors/error-codes.json');
+
+// Splitting `/react/<section>` gives three parts; content pages are nested deeper.
+const SECTION_URL_PARTS = 3;
 
 const NETLIFY_DEPLOYMENT_URL =
   process.env.PULL_REQUEST === 'true' ? process.env.DEPLOY_PRIME_URL : process.env.URL;
@@ -136,6 +141,19 @@ async function generateLlmsTxt() {
 
     const urlsWithMdVersion = new Set(mdxFilesInfo.map((info) => info.urlPath));
 
+    // The configured pages leave out the release pages, which have no search entry.
+    const { pages, snapshots } = await preparePages({
+      ...docsConfig,
+      pages: mdxFilesInfo
+        .filter(({ urlPath }) => urlPath.split('/').length > SECTION_URL_PARTS)
+        .map(({ mdxFile, urlPath }) => ({
+          file: path.relative(PROJECT_ROOT, mdxFile),
+          url: urlPath,
+        })),
+    });
+
+    const pagesByUrl = new Map(pages.map((page) => [page.url, page]));
+
     // Process files from a specific section
     const processSection = async (sectionName) => {
       console.log(`Processing ${sectionName} section...`);
@@ -145,12 +163,9 @@ async function generateLlmsTxt() {
           continue;
         }
 
-        const mdxContent = await fs.readFile(mdxFile, 'utf-8');
-
-        const { markdown, title, subtitle, description } = await mdxToMarkdown(
-          mdxContent,
-          mdxFile,
-          { urlPath, urlsWithMdVersion },
+        const { markdown, title, subtitle, description } = await toPageMarkdown(
+          pagesByUrl.get(urlPath),
+          { snapshots, urlsWithMdVersion },
         );
 
         // Create directories for output if needed
